@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPSRU Online Admission Portal 2026-27 | Interactive Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-deep:#040D1A;--bg-primary:#081325;--bg-secondary:#0F1D32;--bg-surface:#152238;--bg-card:#1A2B45;
+  --accent:#0891B2;--accent-light:#22D3EE;--accent-glow:rgba(8,145,178,0.12);
+  --gold:#F59E0B;--gold-glow:rgba(245,158,11,0.12);
+  --blue:#3B82F6;--blue-glow:rgba(59,130,246,0.12);
+  --red:#EF4444;--green:#10B981;--purple:#8B5CF6;
+  --text-primary:#E8ECF4;--text-secondary:#8892A8;--text-muted:#4B5563;
+  --border:rgba(255,255,255,0.06);--border-light:rgba(255,255,255,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg-deep);color:var(--text-primary);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::selection{background:rgba(8,145,178,0.3);color:#fff;}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 2rem;height:56px;display:flex;align-items:center;justify-content:space-between;background:rgba(4,13,26,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-weight:800;font-size:15px;letter-spacing:0.04em;color:var(--accent);}
+.nav-logo span{color:var(--text-secondary);font-weight:400;font-size:11px;margin-left:8px;letter-spacing:0.08em;}
+.nav-links{display:flex;gap:1.5rem;align-items:center;}
+.nav-links a{color:var(--text-secondary);text-decoration:none;font-size:12px;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:var(--text-primary);}
+.nav-badge{font-size:10px;padding:4px 10px;border-radius:20px;background:var(--accent-glow);border:1px solid rgba(8,145,178,0.2);color:var(--accent-light);font-weight:600;letter-spacing:0.04em;}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:80px 2rem 4rem;overflow:hidden;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(8,145,178,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(8,145,178,0.03) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse at center,black 20%,transparent 70%);}
+.hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;filter:blur(120px);opacity:0.07;pointer-events:none;}
+.hero-glow-1{background:var(--accent);top:20%;left:20%;}
+.hero-glow-2{background:var(--blue);top:30%;right:15%;}
+.hero-content{position:relative;text-align:center;max-width:800px;}
+.hero-eyebrow{font-size:12px;font-weight:600;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:1.5rem;}
+.hero-title{font-size:clamp(40px,8vw,80px);font-weight:900;letter-spacing:-0.03em;line-height:0.95;background:linear-gradient(135deg,#E8ECF4 0%,#0891B2 50%,#E8ECF4 100%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 6s ease infinite;}
+@keyframes shimmer{0%,100%{background-position:0% center;}50%{background-position:200% center;}}
+.hero-sub{font-size:clamp(14px,2vw,18px);color:var(--text-secondary);font-weight:400;line-height:1.6;max-width:600px;margin:1.5rem auto 2rem;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:30px;background:rgba(255,255,255,0.03);border:1px solid var(--border-light);font-size:11px;color:var(--text-secondary);letter-spacing:0.04em;margin-bottom:2.5rem;}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse-dot 2s ease infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.stats-row{display:flex;gap:2rem;justify-content:center;margin-bottom:2.5rem;flex-wrap:wrap;}
+.stat-item{text-align:center;min-width:90px;}
+.stat-number{font-size:28px;font-weight:700;color:var(--text-primary);}
+.stat-label{font-size:10px;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;}
+.module-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:0.8rem;width:100%;max-width:1000px;margin:0 auto;}
+.module-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:1.2rem;cursor:pointer;transition:all 0.3s ease;text-decoration:none;position:relative;overflow:hidden;}
+.module-card:hover{border-color:var(--border-light);transform:translateY(-3px);box-shadow:0 15px 30px rgba(0,0,0,0.3);}
+.mc-number{font-size:10px;font-weight:600;color:var(--text-muted);letter-spacing:0.1em;margin-bottom:0.5rem;}
+.mc-title{font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:0.3rem;line-height:1.3;}
+.mc-desc{font-size:11px;color:var(--text-secondary);line-height:1.4;}
+.mc-icon{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:0.6rem;font-size:16px;}
+.mc-icon-1{background:var(--accent-glow);color:var(--accent);}
+.mc-icon-2{background:var(--gold-glow);color:var(--gold);}
+.mc-icon-3{background:var(--blue-glow);color:var(--blue);}
+.mc-icon-4{background:rgba(139,92,246,0.12);color:var(--purple);}
+.mc-icon-5{background:rgba(16,185,129,0.12);color:var(--green);}
+
+.section{min-height:100vh;padding:5rem 2rem;position:relative;}
+.section-header{max-width:700px;margin:0 auto 2.5rem;text-align:center;}
+.section-number{font-size:11px;font-weight:600;color:var(--accent);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;}
+.section-title{font-size:clamp(24px,3.5vw,36px);font-weight:700;letter-spacing:-0.02em;margin-bottom:0.5rem;}
+.section-subtitle{font-size:14px;color:var(--text-secondary);line-height:1.6;}
+
+.animate-in{opacity:0;transform:translateY(25px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.animate-in.visible{opacity:1;transform:translateY(0);}
+
+/* ===== MODULE 1: APPLICATION FLOW ===== */
+.app-container{max-width:900px;margin:0 auto;display:flex;gap:1.5rem;align-items:flex-start;}
+.app-frame{flex:1;background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,0.4);}
+.app-header{padding:12px 20px;background:rgba(0,0,0,0.3);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.app-header-left{display:flex;align-items:center;gap:10px;}
+.app-header-left .logo-sm{font-weight:800;font-size:13px;color:var(--accent);}
+.app-header-left span{font-size:11px;color:var(--text-muted);}
+.app-progress{display:flex;gap:3px;}
+.app-progress-step{width:50px;height:3px;border-radius:2px;background:rgba(255,255,255,0.08);transition:all 0.4s;}
+.app-progress-step.done{background:var(--green);}
+.app-progress-step.active{background:var(--accent);}
+.app-body{padding:24px;min-height:400px;position:relative;}
+.app-step{display:none;animation:fadeIn 0.4s ease;}
+.app-step.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.app-step h3{font-size:18px;font-weight:700;margin-bottom:4px;color:var(--text-primary);}
+.app-step .step-desc{font-size:12px;color:var(--text-secondary);margin-bottom:20px;}
+.form-group{margin-bottom:14px;}
+.form-group label{display:block;font-size:11px;font-weight:600;color:var(--text-secondary);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:5px;}
+.form-input{width:100%;padding:10px 14px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;color:var(--text-primary);font-size:13px;font-family:inherit;outline:none;transition:border 0.2s;}
+.form-input:focus{border-color:var(--accent);}
+.form-input::placeholder{color:var(--text-muted);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238892A8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;}
+.form-select option{background:var(--bg-surface);}
+.otp-row{display:flex;gap:8px;margin:16px 0;}
+.otp-box{width:48px;height:48px;text-align:center;font-size:20px;font-weight:700;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;color:var(--accent);font-family:inherit;outline:none;}
+.otp-box.filled{border-color:var(--accent);background:var(--accent-glow);}
+.btn{padding:10px 24px;border-radius:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;transition:all 0.2s;font-family:inherit;letter-spacing:0.02em;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:var(--accent-light);transform:scale(1.02);}
+.btn-secondary{background:rgba(255,255,255,0.06);color:var(--text-secondary);border:1px solid var(--border-light);}
+.btn-secondary:hover{background:rgba(255,255,255,0.1);}
+.btn-success{background:var(--green);color:#fff;}
+.btn-row{display:flex;gap:10px;margin-top:20px;}
+.upload-zone{border:2px dashed var(--border-light);border-radius:10px;padding:24px;text-align:center;cursor:pointer;transition:all 0.3s;}
+.upload-zone:hover{border-color:var(--accent);background:var(--accent-glow);}
+.upload-zone .uz-icon{font-size:28px;margin-bottom:8px;color:var(--text-muted);}
+.upload-zone .uz-text{font-size:12px;color:var(--text-secondary);}
+.upload-zone.uploaded{border-color:var(--green);background:rgba(16,185,129,0.06);}
+.upload-zone.uploaded .uz-icon{color:var(--green);}
+.doc-item{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;margin-bottom:6px;font-size:12px;}
+.doc-item .di-icon{color:var(--green);}
+.doc-item .di-name{flex:1;color:var(--text-primary);}
+.doc-item .di-size{color:var(--text-muted);font-size:10px;}
+.course-card{padding:12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;cursor:pointer;transition:all 0.2s;}
+.course-card:hover{border-color:var(--accent);}
+.course-card.selected{border-color:var(--accent);background:var(--accent-glow);}
+.course-card .cc-name{font-size:13px;font-weight:600;color:var(--text-primary);}
+.course-card .cc-dept{font-size:11px;color:var(--text-secondary);}
+.course-card .cc-badge{display:inline-block;font-size:9px;padding:2px 8px;border-radius:4px;font-weight:600;margin-top:4px;}
+.badge-eligible{background:rgba(16,185,129,0.15);color:var(--green);}
+.badge-ineligible{background:rgba(239,68,68,0.15);color:var(--red);}
+.draft-saved{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);font-size:10px;color:var(--gold);font-weight:600;}
+
+/* SIDE PANEL */
+.app-side{width:240px;display:flex;flex-direction:column;gap:1rem;}
+.side-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.side-card-title{font-size:10px;font-weight:600;color:var(--text-muted);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;}
+.side-row{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid var(--border);}
+.side-row:last-child{border:none;}
+.side-row .lbl{color:var(--text-secondary);}
+.side-row .val{color:var(--text-primary);font-weight:500;}
+.checklist li{font-size:11px;padding:5px 0;display:flex;align-items:center;gap:6px;color:var(--text-secondary);list-style:none;}
+.checklist li.done{color:var(--green);}
+.checklist li.current{color:var(--accent);font-weight:600;}
+.ck-icon{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;}
+.ck-icon.ck-done{background:var(--green);border-color:var(--green);color:#fff;}
+
+/* ===== MODULE 2: PAYMENT ===== */
+.pay-container{max-width:800px;margin:0 auto;}
+.pay-frame{background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,0.4);}
+.pay-header{padding:14px 20px;background:rgba(0,0,0,0.3);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.pay-body{padding:24px;min-height:350px;}
+.pay-step{display:none;animation:fadeIn 0.4s ease;}
+.pay-step.active{display:block;}
+.pay-amount{text-align:center;margin-bottom:20px;}
+.pay-amount .pa-label{font-size:11px;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;}
+.pay-amount .pa-value{font-size:36px;font-weight:800;color:var(--text-primary);margin-top:4px;}
+.pay-amount .pa-course{font-size:12px;color:var(--text-secondary);margin-top:4px;}
+.gateway-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0;}
+.gw-card{padding:16px;background:var(--bg-surface);border:2px solid var(--border);border-radius:10px;cursor:pointer;transition:all 0.2s;text-align:center;}
+.gw-card:hover{border-color:var(--accent);}
+.gw-card.selected{border-color:var(--accent);background:var(--accent-glow);}
+.gw-card .gw-name{font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:4px;}
+.gw-card .gw-modes{font-size:11px;color:var(--text-secondary);}
+.pay-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;}
+.pm-btn{padding:10px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;cursor:pointer;text-align:center;transition:all 0.2s;font-size:12px;color:var(--text-secondary);}
+.pm-btn:hover,.pm-btn.selected{border-color:var(--accent);color:var(--accent);background:var(--accent-glow);}
+.pm-btn .pm-icon{font-size:20px;margin-bottom:4px;}
+.processing-animation{text-align:center;padding:40px 0;}
+.spinner{width:48px;height:48px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 16px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.receipt-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;padding:20px;max-width:400px;margin:0 auto;}
+.receipt-header{text-align:center;padding-bottom:14px;border-bottom:1px solid var(--border);margin-bottom:14px;}
+.receipt-header .rh-icon{font-size:32px;color:var(--green);margin-bottom:8px;}
+.receipt-header h3{font-size:16px;font-weight:700;color:var(--green);}
+.receipt-row{display:flex;justify-content:space-between;padding:6px 0;font-size:12px;border-bottom:1px solid var(--border);}
+.receipt-row:last-child{border:none;}
+.receipt-row .rr-label{color:var(--text-secondary);}
+.receipt-row .rr-value{color:var(--text-primary);font-weight:600;}
+.receipt-footer{text-align:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:11px;color:var(--green);font-weight:500;}
+.pay-stats{display:flex;gap:12px;margin-top:20px;justify-content:center;}
+.pay-stat{background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:10px 16px;text-align:center;flex:1;max-width:160px;}
+.pay-stat .ps-val{font-size:18px;font-weight:700;}
+.pay-stat .ps-label{font-size:9px;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-top:2px;}
+
+/* ===== MODULE 3: ADMIN DASHBOARD ===== */
+.dash-container{max-width:1000px;margin:0 auto;}
+.dash-frame{background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,0.4);}
+.dash-topbar{padding:10px 20px;background:rgba(0,0,0,0.3);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.dash-topbar-left{display:flex;align-items:center;gap:16px;}
+.dash-topbar-left .logo-sm{font-weight:800;font-size:13px;color:var(--accent);}
+.role-tabs{display:flex;gap:2px;}
+.role-tab{padding:6px 14px;border-radius:6px;font-size:11px;font-weight:500;color:var(--text-secondary);cursor:pointer;transition:all 0.2s;border:none;background:transparent;font-family:inherit;}
+.role-tab:hover{color:var(--text-primary);}
+.role-tab.active{background:var(--accent-glow);color:var(--accent);font-weight:600;}
+.dash-body{padding:20px;min-height:420px;}
+.dash-view{display:none;animation:fadeIn 0.4s ease;}
+.dash-view.active{display:block;}
+.dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.d-stat{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.d-stat .ds-label{font-size:10px;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;}
+.d-stat .ds-value{font-size:24px;font-weight:700;margin-top:4px;}
+.d-stat .ds-change{font-size:10px;margin-top:2px;font-weight:500;}
+.d-stat .ds-up{color:var(--green);}
+.d-stat .ds-down{color:var(--red);}
+.dash-grid{display:grid;grid-template-columns:2fr 1fr;gap:16px;}
+.dash-table{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.dt-header{padding:12px 16px;border-bottom:1px solid var(--border);font-size:11px;font-weight:600;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;}
+.dt-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:10px 16px;border-bottom:1px solid var(--border);font-size:12px;align-items:center;transition:background 0.2s;}
+.dt-row:hover{background:rgba(255,255,255,0.02);}
+.dt-row:last-child{border:none;}
+.dt-name{color:var(--text-primary);font-weight:500;}
+.dt-dept{color:var(--text-secondary);}
+.status-badge{display:inline-block;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:600;letter-spacing:0.03em;}
+.status-verified{background:rgba(16,185,129,0.15);color:var(--green);}
+.status-pending{background:rgba(245,158,11,0.15);color:var(--gold);}
+.status-rejected{background:rgba(239,68,68,0.15);color:var(--red);}
+.status-query{background:rgba(139,92,246,0.15);color:var(--purple);}
+.dash-chart{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.chart-title{font-size:11px;font-weight:600;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;}
+.bar-chart{display:flex;flex-direction:column;gap:8px;}
+.bar-item{display:flex;align-items:center;gap:10px;}
+.bar-label{font-size:11px;color:var(--text-secondary);width:60px;text-align:right;flex-shrink:0;}
+.bar-track{flex:1;height:20px;background:var(--bg-card);border-radius:4px;overflow:hidden;position:relative;}
+.bar-fill{height:100%;border-radius:4px;transition:width 1.5s ease;display:flex;align-items:center;padding-left:8px;font-size:10px;font-weight:600;color:#fff;}
+.bar-fill-1{background:linear-gradient(90deg,var(--accent),var(--accent-light));}
+.bar-fill-2{background:linear-gradient(90deg,var(--blue),#60A5FA);}
+.bar-fill-3{background:linear-gradient(90deg,var(--green),#34D399);}
+.bar-fill-4{background:linear-gradient(90deg,var(--gold),#FBBF24);}
+.bar-fill-5{background:linear-gradient(90deg,var(--purple),#A78BFA);}
+
+/* Verification queue (Admission Officer view) */
+.verify-queue{display:flex;flex-direction:column;gap:8px;}
+.vq-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;transition:all 0.2s;}
+.vq-item:hover{border-color:var(--border-light);}
+.vq-avatar{width:36px;height:36px;border-radius:8px;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--accent);flex-shrink:0;}
+.vq-info{flex:1;}
+.vq-info .vq-name{font-size:13px;font-weight:600;color:var(--text-primary);}
+.vq-info .vq-detail{font-size:11px;color:var(--text-secondary);}
+.vq-actions{display:flex;gap:6px;}
+.vq-btn{padding:6px 12px;border-radius:6px;font-size:10px;font-weight:600;border:none;cursor:pointer;font-family:inherit;transition:all 0.2s;}
+.vq-btn-approve{background:rgba(16,185,129,0.15);color:var(--green);}
+.vq-btn-approve:hover{background:var(--green);color:#fff;}
+.vq-btn-reject{background:rgba(239,68,68,0.15);color:var(--red);}
+.vq-btn-reject:hover{background:var(--red);color:#fff;}
+.vq-btn-query{background:rgba(139,92,246,0.15);color:var(--purple);}
+.vq-btn-query:hover{background:var(--purple);color:#fff;}
+
+/* ===== MODULE 4: MERIT LIST ===== */
+.merit-container{max-width:900px;margin:0 auto;}
+.merit-frame{background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,0.4);}
+.merit-header{padding:14px 20px;background:rgba(0,0,0,0.3);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.merit-body{padding:24px;min-height:380px;}
+.merit-step{display:none;animation:fadeIn 0.4s ease;}
+.merit-step.active{display:block;}
+.config-panel{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.config-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.config-card h4{font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:10px;}
+.slider-group{margin-bottom:10px;}
+.slider-group label{display:flex;justify-content:space-between;font-size:11px;color:var(--text-secondary);margin-bottom:4px;}
+.slider-group label span{color:var(--accent);font-weight:600;}
+.range-input{width:100%;-webkit-appearance:none;height:4px;border-radius:2px;background:var(--bg-card);outline:none;}
+.range-input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--accent);cursor:pointer;}
+.cat-chips{display:flex;flex-wrap:wrap;gap:4px;}
+.cat-chip{padding:4px 10px;border-radius:20px;font-size:10px;font-weight:500;background:var(--bg-card);color:var(--text-secondary);border:1px solid var(--border);cursor:pointer;transition:all 0.2s;}
+.cat-chip.active{background:var(--accent-glow);color:var(--accent);border-color:rgba(8,145,178,0.3);}
+.merit-table{width:100%;border-collapse:collapse;}
+.merit-table th{padding:10px 14px;text-align:left;font-size:11px;font-weight:600;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase;border-bottom:2px solid var(--border);background:var(--bg-surface);}
+.merit-table td{padding:10px 14px;font-size:12px;border-bottom:1px solid var(--border);}
+.merit-table tr:hover{background:rgba(255,255,255,0.02);}
+.merit-rank{font-weight:700;color:var(--accent);font-size:14px;}
+.merit-name{color:var(--text-primary);font-weight:500;}
+.merit-score{font-weight:700;color:var(--text-primary);}
+.merit-cat{padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;}
+.cat-gen{background:rgba(59,130,246,0.15);color:var(--blue);}
+.cat-sc{background:rgba(139,92,246,0.15);color:var(--purple);}
+.cat-obc{background:rgba(245,158,11,0.15);color:var(--gold);}
+.cat-ews{background:rgba(16,185,129,0.15);color:var(--green);}
+.publish-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;margin-top:16px;}
+.publish-bar .pb-icon{font-size:18px;color:var(--gold);}
+.publish-bar .pb-text{flex:1;font-size:12px;color:var(--text-secondary);}
+.publish-bar .pb-time{font-size:12px;font-weight:600;color:var(--gold);}
+
+/* ===== MODULE 5: NOTIFICATIONS ===== */
+.notif-container{max-width:700px;margin:0 auto;}
+.notif-timeline{position:relative;padding-left:30px;}
+.notif-timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--border);}
+.notif-item{position:relative;margin-bottom:20px;animation:fadeIn 0.4s ease;}
+.notif-dot{position:absolute;left:-24px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid;background:var(--bg-deep);}
+.notif-dot-sms{border-color:var(--accent);background:var(--accent);}
+.notif-dot-email{border-color:var(--blue);background:var(--blue);}
+.notif-dot-dash{border-color:var(--gold);background:var(--gold);}
+.notif-dot-alert{border-color:var(--red);background:var(--red);}
+.notif-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:14px;transition:all 0.2s;}
+.notif-card:hover{border-color:var(--border-light);}
+.notif-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.notif-type{font-size:10px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;}
+.notif-time{font-size:10px;color:var(--text-muted);}
+.notif-card p{font-size:12px;color:var(--text-secondary);line-height:1.5;}
+.notif-card .highlight{color:var(--text-primary);font-weight:600;}
+.notif-trigger{text-align:center;margin-top:20px;}
+
+/* ===== FOOTER ===== */
+.footer{padding:3rem 2rem;text-align:center;border-top:1px solid var(--border);}
+.footer-logo{font-size:20px;font-weight:800;color:var(--accent);letter-spacing:0.04em;}
+.footer-sub{font-size:11px;color:var(--text-muted);margin-top:0.5rem;line-height:1.8;}
+.footer-badge{display:inline-flex;align-items:center;gap:6px;margin-top:0.8rem;padding:5px 14px;border-radius:20px;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.15);font-size:10px;color:var(--green);font-weight:500;letter-spacing:0.04em;}
+
+/* ===== MODULE 6: INFRASTRUCTURE ===== */
+.infra-container{max-width:1000px;margin:0 auto;}
+.arch-diagram{background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,0.4);padding:24px;}
+.arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+.arch-node{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;position:relative;transition:all 0.4s;}
+.arch-node.active-node{border-color:var(--green);box-shadow:0 0 20px rgba(16,185,129,0.15);}
+.arch-node.failed-node{border-color:var(--red);box-shadow:0 0 20px rgba(239,68,68,0.15);opacity:0.5;}
+.arch-node .an-icon{font-size:28px;margin-bottom:8px;}
+.arch-node .an-title{font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:4px;}
+.arch-node .an-detail{font-size:11px;color:var(--text-secondary);line-height:1.4;}
+.arch-node .an-status{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--green);}
+.arch-node .an-status.status-red{background:var(--red);animation:pulse-dot 1s ease infinite;}
+.arch-connector{text-align:center;font-size:11px;color:var(--text-muted);padding:4px 0;}
+.arch-connector span{color:var(--accent);font-weight:600;}
+.failover-panel{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin-top:16px;}
+.failover-panel h4{font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.failover-log{max-height:180px;overflow-y:auto;font-family:'Consolas',monospace;font-size:11px;line-height:1.8;color:var(--text-secondary);}
+.failover-log .log-time{color:var(--text-muted);}
+.failover-log .log-ok{color:var(--green);}
+.failover-log .log-warn{color:var(--gold);}
+.failover-log .log-err{color:var(--red);}
+.failover-log .log-info{color:var(--accent);}
+.scaling-viz{display:flex;align-items:flex-end;gap:4px;height:120px;margin:16px 0;padding:0 8px;}
+.scaling-bar{flex:1;background:var(--accent);border-radius:3px 3px 0 0;transition:height 0.5s ease;min-height:4px;position:relative;}
+.scaling-bar.overload{background:var(--red);}
+.scaling-bar.scaled{background:var(--green);}
+.scaling-label{text-align:center;font-size:9px;color:var(--text-muted);margin-top:4px;}
+.metric-row{display:flex;gap:12px;margin-top:12px;}
+.metric-card{flex:1;background:var(--bg-card);border-radius:8px;padding:10px;text-align:center;}
+.metric-card .mv{font-size:18px;font-weight:700;}
+.metric-card .ml{font-size:9px;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-top:2px;}
+
+/* ===== MODULE 7: TRAINING ===== */
+.training-container{max-width:900px;margin:0 auto;}
+.training-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.training-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;transition:all 0.3s;}
+.training-card:hover{border-color:var(--border-light);transform:translateY(-2px);}
+.tc-header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.tc-header .tc-icon{font-size:20px;}
+.tc-header .tc-title{font-size:14px;font-weight:700;color:var(--text-primary);}
+.tc-header .tc-badge{font-size:9px;padding:3px 8px;border-radius:4px;font-weight:600;margin-left:auto;}
+.tc-body{padding:16px;}
+.tc-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-secondary);line-height:1.5;}
+.tc-item:last-child{border:none;}
+.tc-item .tc-num{width:22px;height:22px;border-radius:50%;background:var(--accent-glow);color:var(--accent);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.tc-item strong{color:var(--text-primary);}
+.tutorial-player{background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:16px;}
+.tp-screen{background:var(--bg-card);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;}
+.tp-screen .play-btn{width:60px;height:60px;border-radius:50%;background:rgba(8,145,178,0.2);border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--accent);transition:all 0.3s;}
+.tp-screen:hover .play-btn{background:var(--accent);color:#fff;transform:scale(1.1);}
+.tp-screen .tp-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;background:linear-gradient(transparent 50%,rgba(0,0,0,0.7));}
+.tp-screen .tp-title{font-size:14px;font-weight:700;color:#fff;}
+.tp-screen .tp-desc{font-size:11px;color:rgba(255,255,255,0.7);}
+.tp-controls{padding:10px 16px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--border);}
+.tp-progress{flex:1;height:4px;background:var(--bg-card);border-radius:2px;overflow:hidden;}
+.tp-progress-fill{width:0%;height:100%;background:var(--accent);border-radius:2px;transition:width 0.3s;}
+.tp-time{font-size:11px;color:var(--text-muted);}
+
+/* ===== MODULE 8: SECURITY ===== */
+.security-container{max-width:1000px;margin:0 auto;}
+.sec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px;}
+.sec-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center;transition:all 0.3s;}
+.sec-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.sec-card .sc-icon{font-size:32px;margin-bottom:10px;}
+.sec-card .sc-title{font-size:14px;font-weight:700;color:var(--text-primary);margin-bottom:6px;}
+.sec-card .sc-desc{font-size:11px;color:var(--text-secondary);line-height:1.5;}
+.audit-trail{background:var(--bg-primary);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,0.4);}
+.audit-header{padding:12px 20px;background:rgba(0,0,0,0.3);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.audit-header span{font-size:12px;font-weight:600;color:var(--text-primary);}
+.audit-body{padding:0;max-height:320px;overflow-y:auto;}
+.audit-row{display:grid;grid-template-columns:140px 1fr 120px 100px;padding:10px 20px;border-bottom:1px solid var(--border);font-size:11px;align-items:center;transition:background 0.2s;}
+.audit-row:hover{background:rgba(255,255,255,0.02);}
+.audit-row .ar-time{color:var(--text-muted);font-family:'Consolas',monospace;}
+.audit-row .ar-action{color:var(--text-primary);}
+.audit-row .ar-user{color:var(--text-secondary);}
+.audit-row .ar-ip{color:var(--text-muted);font-family:'Consolas',monospace;font-size:10px;}
+
+/* ===== MODULE 9: HANDOVER ===== */
+.handover-container{max-width:900px;margin:0 auto;}
+.sla-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.sla-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;}
+.sla-card .sla-val{font-size:24px;font-weight:800;}
+.sla-card .sla-label{font-size:10px;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-top:4px;}
+.handover-timeline{position:relative;padding-left:30px;margin-top:20px;}
+.handover-timeline::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:2px;background:var(--border);}
+.ho-item{position:relative;margin-bottom:16px;}
+.ho-dot{position:absolute;left:-24px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--accent);}
+.ho-card{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:14px;}
+.ho-card h4{font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:4px;}
+.ho-card p{font-size:11px;color:var(--text-secondary);line-height:1.5;}
+.ho-card .ho-files{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.ho-card .ho-file{padding:4px 10px;border-radius:6px;font-size:10px;font-weight:500;background:var(--bg-card);color:var(--text-secondary);border:1px solid var(--border);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .module-cards{grid-template-columns:repeat(2,1fr);}
+  .app-container{flex-direction:column;}.app-side{width:100%;}
+  .dash-stats{grid-template-columns:repeat(2,1fr);}
+  .dash-grid{grid-template-columns:1fr;}
+  .config-panel{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+  .arch-grid{grid-template-columns:repeat(2,1fr);}
+  .sec-grid{grid-template-columns:repeat(2,1fr);}
+  .training-grid{grid-template-columns:1fr;}
+  .sla-grid{grid-template-columns:repeat(2,1fr);}
+  .audit-row{grid-template-columns:100px 1fr 80px;}.audit-row .ar-ip{display:none;}
+}
+@media(max-width:600px){
+  .module-cards{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .gateway-cards{grid-template-columns:1fr;}
+  .pay-methods{grid-template-columns:1fr;}
+  .dash-stats{grid-template-columns:1fr;}
+  .arch-grid{grid-template-columns:1fr;}
+  .sec-grid{grid-template-columns:1fr;}
+  .sla-grid{grid-template-columns:repeat(2,1fr);}
+  .audit-row{grid-template-columns:1fr;gap:4px;}.audit-row .ar-ip,.audit-row .ar-user{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="mainNav">
+  <div class="nav-logo">DPSRU <span>Admission Portal 2026-27</span></div>
+  <div class="nav-links">
+    <a href="#module1">Application</a>
+    <a href="#module2">Payment</a>
+    <a href="#module3">Admin Panel</a>
+    <a href="#module4">Merit List</a>
+    <a href="#module5">Notifications</a>
+    <a href="#module6">Infrastructure</a>
+    <a href="#module7">Training</a>
+    <a href="#module8">Security</a>
+    <a href="#module9">Handover</a>
+    <span class="nav-badge">GEM/2026/B/7430784</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Interactive Platform Demo</div>
+    <h1 class="hero-title">DPSRU Admissions</h1>
+    <p class="hero-sub">End-to-end Online Admission Portal for Delhi Pharmaceutical Sciences and Research University. From applicant registration to merit list publication &mdash; fully automated, secure, and mobile-first.</p>
+    <div class="hero-badge"><span class="dot"></span> Session 2026-27 &middot; Govt. of NCT of Delhi</div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-number" data-target="120">0</div><div class="stat-label">Form Fields</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="5">0</div><div class="stat-label">SOW Phases</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="6">0</div><div class="stat-label">Week Go-Live</div></div>
+      <div class="stat-item"><div class="stat-number" data-target="24">0</div><div class="stat-label">x7 Support</div></div>
+    </div>
+    <div class="module-cards">
+      <a href="#module1" class="module-card" style="text-decoration:none;">
+        <div class="mc-icon mc-icon-1">&#128221;</div>
+        <div class="mc-number">PHASE I</div>
+        <div class="mc-title">Application Flow</div>
+        <div class="mc-desc">OTP registration, course forms, document upload</div>
+      </a>
+      <a href="#module2" class="module-card" style="text-decoration:none;">
+        <div class="mc-icon mc-icon-2">&#128179;</div>
+        <div class="mc-number">PHASE III</div>
+        <div class="mc-title">Fee Payment</div>
+        <div class="mc-desc">Dual gateway, receipt, reconciliation</div>
+      </a>
+      <a href="#module3" class="module-card" style="text-decoration:none;">
+        <div class="mc-icon mc-icon-3">&#128202;</div>
+        <div class="mc-number">ADMIN</div>
+        <div class="mc-title">Dashboard</div>
+        <div class="mc-desc">Role-based panels, verification queue</div>
+      </a>
+      <a href="#module4" class="module-card" style="text-decoration:none;">
+        <div class="mc-icon mc-icon-4">&#127942;</div>
+        <div class="mc-number">PHASE IV</div>
+        <div class="mc-title">Merit List</div>
+        <div class="mc-desc">Configurable engine, reservations</div>
+      </a>
+      <a href="#module5" class="module-card" style="text-decoration:none;">
+        <div class="mc-icon mc-icon-5">&#128276;</div>
+        <div class="mc-number">COMMS</div>
+        <div class="mc-title">Notifications</div>
+        <div class="mc-desc">SMS, Email, dashboard alerts</div>
+      </a>
+      <a href="#module6" class="module-card" style="text-decoration:none;">
+        <div class="mc-icon mc-icon-1">&#9729;</div>
+        <div class="mc-number">PHASE II</div>
+        <div class="mc-title">AWS Infrastructure</div>
+        <div class="mc-desc">Multi-AZ, DR, auto-scaling</div>
+      </a>
+      <a href="#module7" class="module-card" style="text-decoration:none;">
+        <div class="mc-icon mc-icon-2">&#127891;</div>
+        <div class="mc-number">TRAINING</div>
+        <div class="mc-title">Staff &amp; Student</div>
+        <div class="mc-desc">Video tutorials, admin guides</div>
+      </a>
+      <a href="#module8" class="module-card" style="text-decoration:none;">
+        <div class="mc-icon mc-icon-4">&#128274;</div>
+        <div class="mc-number">PHASE V</div>
+        <div class="mc-title">Security &amp; Audit</div>
+        <div class="mc-desc">Encryption, RBAC, audit trail</div>
+      </a>
+      <a href="#module9" class="module-card" style="text-decoration:none;">
+        <div class="mc-icon mc-icon-5">&#128230;</div>
+        <div class="mc-number">HANDOVER</div>
+        <div class="mc-title">Data &amp; Support</div>
+        <div class="mc-desc">24x7 SLA, complete handover</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 1: APPLICATION FLOW -->
+<section class="section" id="module1">
+  <div class="section-header animate-in">
+    <div class="section-number">Phase I &mdash; Online Admission Form</div>
+    <h2 class="section-title">Student Application Flow</h2>
+    <p class="section-subtitle">Complete registration-to-submission journey with OTP verification, course-specific forms, eligibility checks, document upload, and Save-as-Draft.</p>
+  </div>
+  <div class="app-container animate-in">
+    <div class="app-frame">
+      <div class="app-header">
+        <div class="app-header-left">
+          <span class="logo-sm">DPSRU</span>
+          <span>Admission Portal 2026-27</span>
+        </div>
+        <div class="app-progress">
+          <div class="app-progress-step active" id="prog1"></div>
+          <div class="app-progress-step" id="prog2"></div>
+          <div class="app-progress-step" id="prog3"></div>
+          <div class="app-progress-step" id="prog4"></div>
+          <div class="app-progress-step" id="prog5"></div>
+        </div>
+      </div>
+      <div class="app-body">
+        <!-- Step 1: Registration -->
+        <div class="app-step active" id="appStep1">
+          <h3>New Applicant Registration</h3>
+          <p class="step-desc">Create your account with email &amp; mobile verification (OTP-based)</p>
+          <div class="form-row">
+            <div class="form-group"><label>Full Name</label><input class="form-input" placeholder="Ananya Sharma" value="Ananya Sharma"></div>
+            <div class="form-group"><label>Email ID</label><input class="form-input" placeholder="ananya@gmail.com" value="ananya.sharma@gmail.com"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Mobile Number</label><input class="form-input" placeholder="+91 98765 43210" value="+91 98765 43210"></div>
+            <div class="form-group"><label>Date of Birth</label><input class="form-input" type="date" value="2004-03-15"></div>
+          </div>
+          <div style="margin-top:12px;font-size:11px;color:var(--text-muted);">An OTP will be sent to your mobile &amp; email for verification</div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="appNextStep(2)">Send OTP &amp; Verify &#8594;</button>
+          </div>
+        </div>
+
+        <!-- Step 2: OTP Verification -->
+        <div class="app-step" id="appStep2">
+          <h3>OTP Verification</h3>
+          <p class="step-desc">Enter the 6-digit OTP sent to +91 98765 43210 and ananya.sharma@gmail.com</p>
+          <div style="text-align:center;">
+            <div class="otp-row" style="justify-content:center;">
+              <input class="otp-box filled" value="4" maxlength="1">
+              <input class="otp-box filled" value="7" maxlength="1">
+              <input class="otp-box filled" value="2" maxlength="1">
+              <input class="otp-box filled" value="9" maxlength="1">
+              <input class="otp-box filled" value="1" maxlength="1">
+              <input class="otp-box filled" value="5" maxlength="1">
+            </div>
+            <div style="margin:12px 0;font-size:11px;color:var(--green);font-weight:600;">&#10003; Mobile verified &nbsp;&nbsp; &#10003; Email verified</div>
+            <div style="font-size:11px;color:var(--text-muted);">Login ID generated: <strong style="color:var(--accent);">DPSRU2026-ANS-001547</strong></div>
+          </div>
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn btn-secondary" onclick="appNextStep(1)">&#8592; Back</button>
+            <button class="btn btn-primary" onclick="appNextStep(3)">Continue to Application &#8594;</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Course Selection -->
+        <div class="app-step" id="appStep3">
+          <h3>Select Programme &amp; Course</h3>
+          <p class="step-desc">Eligibility is checked at runtime. Apply to multiple courses from a single registration.</p>
+          <div class="form-group"><label>Programme Level</label>
+            <select class="form-input form-select" onchange="filterCourses(this.value)">
+              <option value="ug">Undergraduate (B.Pharm / B.Tech)</option>
+              <option value="pg">Postgraduate (M.Pharm / MBA)</option>
+              <option value="diploma">Diploma Programmes</option>
+            </select>
+          </div>
+          <div id="courseList">
+            <div class="course-card selected" onclick="toggleCourse(this)">
+              <div class="cc-name">B.Pharm (Bachelor of Pharmacy)</div>
+              <div class="cc-dept">DIPSAR &mdash; 4 Year Programme</div>
+              <span class="cc-badge badge-eligible">&#10003; ELIGIBLE</span>
+            </div>
+            <div class="course-card" onclick="toggleCourse(this)">
+              <div class="cc-name">B.Pharm (Lateral Entry)</div>
+              <div class="cc-dept">DIPSAR &mdash; 3 Year Programme</div>
+              <span class="cc-badge badge-eligible">&#10003; ELIGIBLE</span>
+            </div>
+            <div class="course-card" onclick="toggleCourse(this)">
+              <div class="cc-name">B.Tech Biotechnology</div>
+              <div class="cc-dept">School of Chemical Technology &mdash; 4 Year</div>
+              <span class="cc-badge badge-ineligible">&#10007; INELIGIBLE &mdash; Min. 60% in PCM required</span>
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:10px;color:var(--text-muted);">&#128161; System auto-populates details from your registered mobile/email for subsequent applications</div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="appNextStep(2)">&#8592; Back</button>
+            <button class="btn btn-primary" onclick="appNextStep(4)">Fill Application Form &#8594;</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Application Form -->
+        <div class="app-step" id="appStep4">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <h3>Application Form &mdash; B.Pharm</h3>
+            <div class="draft-saved" id="draftBadge" style="display:none;">&#128190; Draft Saved</div>
+          </div>
+          <p class="step-desc">Fill all required fields (100-120 configurable fields). Save as Draft anytime.</p>
+          <div style="font-size:10px;font-weight:600;color:var(--accent);letter-spacing:0.08em;margin-bottom:10px;">PERSONAL DETAILS</div>
+          <div class="form-row">
+            <div class="form-group"><label>Father's Name</label><input class="form-input" value="Dr. Rajesh Sharma"></div>
+            <div class="form-group"><label>Mother's Name</label><input class="form-input" value="Priya Sharma"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Category</label>
+              <select class="form-input form-select">
+                <option>Delhi-General</option><option>SC</option><option>ST</option><option selected>OBC</option><option>EWS</option><option>Kashmiri Migrant</option><option>Foreign</option><option>Physically Challenged</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Aadhaar Number</label><input class="form-input" value="XXXX XXXX 4521"></div>
+          </div>
+          <div style="font-size:10px;font-weight:600;color:var(--accent);letter-spacing:0.08em;margin:14px 0 10px;">ACADEMIC DETAILS</div>
+          <div class="form-row">
+            <div class="form-group"><label>12th Board</label>
+              <select class="form-input form-select"><option selected>CBSE</option><option>ICSE</option><option>State Board</option></select>
+            </div>
+            <div class="form-group"><label>12th Percentage / CGPA</label><input class="form-input" value="92.4%"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Physics Marks</label><input class="form-input" value="95"></div>
+            <div class="form-group"><label>Chemistry Marks</label><input class="form-input" value="91"></div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="appNextStep(3)">&#8592; Back</button>
+            <button class="btn btn-secondary" onclick="saveDraft()">&#128190; Save Draft</button>
+            <button class="btn btn-primary" onclick="appNextStep(5)">Upload Documents &#8594;</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Document Upload -->
+        <div class="app-step" id="appStep5">
+          <h3>Document Upload</h3>
+          <p class="step-desc">Upload required documents: photograph, signature, certificates, ID proof.</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+            <div class="upload-zone uploaded" onclick="this.classList.add('uploaded')">
+              <div class="uz-icon">&#128247;</div>
+              <div class="uz-text">Passport Photo<br><span style="color:var(--green);font-weight:600;">&#10003; ananya_photo.jpg (45KB)</span></div>
+            </div>
+            <div class="upload-zone uploaded">
+              <div class="uz-icon">&#9999;</div>
+              <div class="uz-text">Signature<br><span style="color:var(--green);font-weight:600;">&#10003; signature.png (12KB)</span></div>
+            </div>
+          </div>
+          <div class="doc-item"><span class="di-icon">&#10003;</span><span class="di-name">12th_Marksheet_CBSE.pdf</span><span class="di-size">245KB</span></div>
+          <div class="doc-item"><span class="di-icon">&#10003;</span><span class="di-name">Aadhaar_Card.pdf</span><span class="di-size">128KB</span></div>
+          <div class="doc-item"><span class="di-icon">&#10003;</span><span class="di-name">OBC_Certificate.pdf</span><span class="di-size">310KB</span></div>
+          <div class="upload-zone" onclick="this.classList.add('uploaded');this.innerHTML='<div class=uz-icon>&#10003;</div><div class=uz-text style=color:var(--green)>Additional Certificate uploaded</div>'">
+            <div class="uz-icon">&#128206;</div>
+            <div class="uz-text">Click to upload additional documents (Mark sheets, certificates, etc.)</div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-secondary" onclick="appNextStep(4)">&#8592; Back</button>
+            <button class="btn btn-success" onclick="submitApplication()">&#10003; Submit Application &amp; Proceed to Payment</button>
+          </div>
+        </div>
+
+        <!-- Step 6: Submitted -->
+        <div class="app-step" id="appStep6">
+          <div style="text-align:center;padding:20px 0;">
+            <div style="font-size:48px;margin-bottom:12px;">&#10004;</div>
+            <h3 style="color:var(--green);margin-bottom:8px;">Application Submitted Successfully!</h3>
+            <p class="step-desc" style="margin-bottom:16px;">Your application has been submitted. Proceed to payment to complete the process.</p>
+            <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:16px;max-width:350px;margin:0 auto;text-align:left;">
+              <div class="side-row"><span class="lbl">Application ID</span><span class="val" style="color:var(--accent);">DPSRU-BPHARM-2026-001547</span></div>
+              <div class="side-row"><span class="lbl">Form ID</span><span class="val" style="color:var(--gold);">1100001</span></div>
+              <div class="side-row"><span class="lbl">Course</span><span class="val">B.Pharm (DIPSAR)</span></div>
+              <div class="side-row"><span class="lbl">Category</span><span class="val">OBC</span></div>
+              <div class="side-row"><span class="lbl">Status</span><span class="val" style="color:var(--gold);">Payment Pending</span></div>
+            </div>
+            <div class="btn-row" style="justify-content:center;margin-top:16px;">
+              <button class="btn btn-primary" onclick="document.getElementById('module2').scrollIntoView({behavior:'smooth'})">Proceed to Payment &#8594;</button>
+              <button class="btn btn-secondary">&#128424; Print Application</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="app-side">
+      <div class="side-card">
+        <div class="side-card-title">Applicant Details</div>
+        <div class="side-row"><span class="lbl">Name</span><span class="val">Ananya Sharma</span></div>
+        <div class="side-row"><span class="lbl">Mobile</span><span class="val">+91 98765 43210</span></div>
+        <div class="side-row"><span class="lbl">Login ID</span><span class="val" style="color:var(--accent);font-size:10px;">DPSRU2026-ANS-001547</span></div>
+      </div>
+      <div class="side-card">
+        <div class="side-card-title">Application Steps</div>
+        <ul class="checklist" id="appChecklist">
+          <li class="current"><span class="ck-icon">1</span> Registration &amp; OTP</li>
+          <li><span class="ck-icon">2</span> Course Selection</li>
+          <li><span class="ck-icon">3</span> Application Form</li>
+          <li><span class="ck-icon">4</span> Document Upload</li>
+          <li><span class="ck-icon">5</span> Submit &amp; Pay</li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <div class="side-card-title">SOW Compliance</div>
+        <div style="font-size:10px;color:var(--text-secondary);line-height:1.6;">
+          &#10003; OTP verification (Point 3)<br>
+          &#10003; Save as Draft (Point 5)<br>
+          &#10003; Multi-course apply (Point 6)<br>
+          &#10003; Eligibility check (Point 7)<br>
+          &#10003; Document upload (Point 10)<br>
+          &#10003; Print form (Point 13)<br>
+          &#10003; Audio/Video tutorials (Point 14)
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 2: PAYMENT -->
+<section class="section" id="module2">
+  <div class="section-header animate-in">
+    <div class="section-number">Phase III &mdash; Fee Transaction</div>
+    <h2 class="section-title">Payment Gateway &amp; Receipt</h2>
+    <p class="section-subtitle">Dual gateway integration (Razorpay + PayU) with direct settlement to DPSRU bank account, auto-reconciliation, and Form ID generation.</p>
+  </div>
+  <div class="pay-container animate-in">
+    <div class="pay-frame">
+      <div class="pay-header">
+        <span style="font-size:12px;font-weight:600;color:var(--text-primary);">&#128274; Secure Payment Gateway</span>
+        <span style="font-size:10px;color:var(--green);">&#128274; SSL Encrypted</span>
+      </div>
+      <div class="pay-body">
+        <!-- Pay Step 1: Select Gateway -->
+        <div class="pay-step active" id="payStep1">
+          <div class="pay-amount">
+            <div class="pa-label">Application Fee</div>
+            <div class="pa-value">&#8377;1,500</div>
+            <div class="pa-course">B.Pharm (DIPSAR) &mdash; Form ID: 1100001</div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--text-primary);margin-bottom:8px;text-align:center;">Select Payment Gateway</div>
+          <div class="gateway-cards">
+            <div class="gw-card selected" onclick="selectGateway(this)">
+              <div class="gw-name" style="color:var(--blue);">Razorpay</div>
+              <div class="gw-modes">Cards, UPI, Net Banking, Wallets</div>
+            </div>
+            <div class="gw-card" onclick="selectGateway(this)">
+              <div class="gw-name" style="color:var(--green);">PayU</div>
+              <div class="gw-modes">Cards, UPI, Net Banking, EMI</div>
+            </div>
+          </div>
+          <div style="font-size:12px;font-weight:600;color:var(--text-primary);margin:16px 0 8px;text-align:center;">Select Payment Method</div>
+          <div class="pay-methods">
+            <div class="pm-btn selected" onclick="selectMethod(this)"><div class="pm-icon">&#128179;</div>UPI</div>
+            <div class="pm-btn" onclick="selectMethod(this)"><div class="pm-icon">&#128179;</div>Debit/Credit Card</div>
+            <div class="pm-btn" onclick="selectMethod(this)"><div class="pm-icon">&#127974;</div>Net Banking</div>
+          </div>
+          <div style="text-align:center;">
+            <button class="btn btn-primary" onclick="processPayment()" style="padding:12px 40px;font-size:14px;">Pay &#8377;1,500 &#8594;</button>
+          </div>
+          <div style="text-align:center;margin-top:12px;font-size:10px;color:var(--text-muted);">Direct transfer to DPSRU Bank Account &bull; No intermediary holding</div>
+        </div>
+
+        <!-- Pay Step 2: Processing -->
+        <div class="pay-step" id="payStep2">
+          <div class="processing-animation">
+            <div class="spinner"></div>
+            <div style="font-size:14px;font-weight:600;color:var(--text-primary);">Processing Payment...</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:8px;">Connecting to Razorpay via UPI</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:16px;">Verifying with bank portal...</div>
+          </div>
+        </div>
+
+        <!-- Pay Step 3: Receipt -->
+        <div class="pay-step" id="payStep3">
+          <div class="receipt-card">
+            <div class="receipt-header">
+              <div class="rh-icon">&#10004;</div>
+              <h3>Payment Successful</h3>
+              <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">DPSRU Online Admission 2026-27</div>
+            </div>
+            <div class="receipt-row"><span class="rr-label">Transaction ID</span><span class="rr-value">RZP-TXN-2026051500847</span></div>
+            <div class="receipt-row"><span class="rr-label">Form ID</span><span class="rr-value" style="color:var(--accent);">1100001</span></div>
+            <div class="receipt-row"><span class="rr-label">Applicant</span><span class="rr-value">Ananya Sharma</span></div>
+            <div class="receipt-row"><span class="rr-label">Course</span><span class="rr-value">B.Pharm (DIPSAR)</span></div>
+            <div class="receipt-row"><span class="rr-label">Amount Paid</span><span class="rr-value" style="color:var(--green);">&#8377;1,500.00</span></div>
+            <div class="receipt-row"><span class="rr-label">Payment Mode</span><span class="rr-value">UPI (Razorpay)</span></div>
+            <div class="receipt-row"><span class="rr-label">Date &amp; Time</span><span class="rr-value">15 May 2026, 09:42 AM</span></div>
+            <div class="receipt-row"><span class="rr-label">Settlement</span><span class="rr-value">Direct to DPSRU A/c</span></div>
+            <div class="receipt-footer">&#128424; Print Receipt &nbsp;&nbsp;&bull;&nbsp;&nbsp; &#128232; Email Sent to ananya.sharma@gmail.com</div>
+          </div>
+          <div class="pay-stats">
+            <div class="pay-stat"><div class="ps-val" style="color:var(--accent);">1100001</div><div class="ps-label">Form ID Generated</div></div>
+            <div class="pay-stat"><div class="ps-val" style="color:var(--green);">&#10003;</div><div class="ps-label">Bank Confirmed</div></div>
+            <div class="pay-stat"><div class="ps-val" style="color:var(--gold);">&lt; 2 hrs</div><div class="ps-label">Status Visibility</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 3: ADMIN DASHBOARD -->
+<section class="section" id="module3">
+  <div class="section-header animate-in">
+    <div class="section-number">Admin Panel &mdash; Role-Based Dashboards</div>
+    <h2 class="section-title">University Administration</h2>
+    <p class="section-subtitle">Customized panels for Registrar, Dean/HOD, Admission Officers, Accounts Branch, and IT Admin. Real-time reports, onscreen and printable.</p>
+  </div>
+  <div class="dash-container animate-in">
+    <div class="dash-frame">
+      <div class="dash-topbar">
+        <div class="dash-topbar-left">
+          <span class="logo-sm">DPSRU Admin</span>
+          <div class="role-tabs">
+            <button class="role-tab active" onclick="switchRole('registrar',this)">Registrar</button>
+            <button class="role-tab" onclick="switchRole('dean',this)">Dean/HOD</button>
+            <button class="role-tab" onclick="switchRole('officer',this)">Admission Officer</button>
+            <button class="role-tab" onclick="switchRole('accounts',this)">Accounts</button>
+          </div>
+        </div>
+        <span style="font-size:10px;color:var(--text-muted);">Last updated: Just now</span>
+      </div>
+      <div class="dash-body">
+        <!-- Registrar View -->
+        <div class="dash-view active" id="view-registrar">
+          <div class="dash-stats">
+            <div class="d-stat"><div class="ds-label">Total Applications</div><div class="ds-value" style="color:var(--accent);">4,287</div><div class="ds-change ds-up">&#9650; 12% vs yesterday</div></div>
+            <div class="d-stat"><div class="ds-label">Revenue Collected</div><div class="ds-value" style="color:var(--green);">&#8377;64.3L</div><div class="ds-change ds-up">&#9650; &#8377;8.2L today</div></div>
+            <div class="d-stat"><div class="ds-label">Verified</div><div class="ds-value" style="color:var(--blue);">3,412</div><div class="ds-change"><span style="color:var(--text-muted);">79.6% rate</span></div></div>
+            <div class="d-stat"><div class="ds-label">Pending Review</div><div class="ds-value" style="color:var(--gold);">875</div><div class="ds-change ds-down">&#9660; 15% from peak</div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="dash-table">
+              <div class="dt-header"><span>Programme-wise Applications</span><span style="font-size:9px;color:var(--accent);cursor:pointer;">View All &#8594;</span></div>
+              <div class="dt-row"><span class="dt-name">B.Pharm</span><span class="dt-dept">DIPSAR</span><span style="font-weight:600;">1,842</span><span style="color:var(--green);">&#9650; 8%</span></div>
+              <div class="dt-row"><span class="dt-name">M.Pharm</span><span class="dt-dept">DIPSAR</span><span style="font-weight:600;">724</span><span style="color:var(--green);">&#9650; 3%</span></div>
+              <div class="dt-row"><span class="dt-name">B.Tech Biotech</span><span class="dt-dept">School of CT</span><span style="font-weight:600;">518</span><span style="color:var(--red);">&#9660; 2%</span></div>
+              <div class="dt-row"><span class="dt-name">MBA Pharma Mgmt</span><span class="dt-dept">School of Mgmt</span><span style="font-weight:600;">412</span><span style="color:var(--green);">&#9650; 15%</span></div>
+              <div class="dt-row"><span class="dt-name">D.Pharm</span><span class="dt-dept">DIPSAR</span><span style="font-weight:600;">391</span><span style="color:var(--green);">&#9650; 5%</span></div>
+              <div class="dt-row"><span class="dt-name">Others</span><span class="dt-dept">Various</span><span style="font-weight:600;">400</span><span style="color:var(--text-muted);">&mdash;</span></div>
+            </div>
+            <div class="dash-chart">
+              <div class="chart-title">Category Distribution</div>
+              <div class="bar-chart">
+                <div class="bar-item"><span class="bar-label">General</span><div class="bar-track"><div class="bar-fill bar-fill-1" style="width:65%;">2,787</div></div></div>
+                <div class="bar-item"><span class="bar-label">OBC</span><div class="bar-track"><div class="bar-fill bar-fill-2" style="width:42%;">802</div></div></div>
+                <div class="bar-item"><span class="bar-label">SC</span><div class="bar-track"><div class="bar-fill bar-fill-3" style="width:22%;">344</div></div></div>
+                <div class="bar-item"><span class="bar-label">ST</span><div class="bar-track"><div class="bar-fill bar-fill-4" style="width:10%;">128</div></div></div>
+                <div class="bar-item"><span class="bar-label">EWS</span><div class="bar-track"><div class="bar-fill bar-fill-5" style="width:15%;">226</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dean/HOD View -->
+        <div class="dash-view" id="view-dean">
+          <div class="dash-stats">
+            <div class="d-stat"><div class="ds-label">Dept Applications</div><div class="ds-value" style="color:var(--accent);">1,842</div><div class="ds-change"><span style="color:var(--text-muted);">B.Pharm (DIPSAR)</span></div></div>
+            <div class="d-stat"><div class="ds-label">Merit List Preview</div><div class="ds-value" style="color:var(--purple);">Ready</div><div class="ds-change"><span style="color:var(--text-muted);">Draft generated</span></div></div>
+            <div class="d-stat"><div class="ds-label">Verification Queue</div><div class="ds-value" style="color:var(--gold);">127</div><div class="ds-change"><span style="color:var(--text-muted);">Pending review</span></div></div>
+            <div class="d-stat"><div class="ds-label">Seat Capacity</div><div class="ds-value" style="color:var(--blue);">120</div><div class="ds-change"><span style="color:var(--text-muted);">15.4:1 ratio</span></div></div>
+          </div>
+          <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:16px;">
+            <div style="font-size:11px;font-weight:600;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;">Course-wise Application Count</div>
+            <div class="bar-chart">
+              <div class="bar-item"><span class="bar-label" style="width:100px;">B.Pharm 4yr</span><div class="bar-track"><div class="bar-fill bar-fill-1" style="width:100%;">1,842</div></div></div>
+              <div class="bar-item"><span class="bar-label" style="width:100px;">B.Pharm LE</span><div class="bar-track"><div class="bar-fill bar-fill-2" style="width:25%;">412</div></div></div>
+              <div class="bar-item"><span class="bar-label" style="width:100px;">M.Pharm</span><div class="bar-track"><div class="bar-fill bar-fill-3" style="width:39%;">724</div></div></div>
+              <div class="bar-item"><span class="bar-label" style="width:100px;">Pharm.D</span><div class="bar-track"><div class="bar-fill bar-fill-4" style="width:18%;">298</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admission Officer View -->
+        <div class="dash-view" id="view-officer">
+          <div class="dash-stats">
+            <div class="d-stat"><div class="ds-label">My Queue Today</div><div class="ds-value" style="color:var(--gold);">47</div></div>
+            <div class="d-stat"><div class="ds-label">Verified Today</div><div class="ds-value" style="color:var(--green);">32</div></div>
+            <div class="d-stat"><div class="ds-label">Queries Raised</div><div class="ds-value" style="color:var(--purple);">8</div></div>
+            <div class="d-stat"><div class="ds-label">Rejected</div><div class="ds-value" style="color:var(--red);">3</div></div>
+          </div>
+          <div style="font-size:11px;font-weight:600;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;">Document Verification Queue</div>
+          <div class="verify-queue">
+            <div class="vq-item" id="vq1"><div class="vq-avatar">AS</div><div class="vq-info"><div class="vq-name">Ananya Sharma &mdash; 1100001</div><div class="vq-detail">B.Pharm | OBC | 92.4% | 5 docs uploaded</div></div><div class="vq-actions"><button class="vq-btn vq-btn-approve" onclick="verifyAction('vq1','approved')">&#10003; Approve</button><button class="vq-btn vq-btn-query" onclick="verifyAction('vq1','query')">? Query</button><button class="vq-btn vq-btn-reject" onclick="verifyAction('vq1','rejected')">&#10007; Reject</button></div></div>
+            <div class="vq-item" id="vq2"><div class="vq-avatar">RK</div><div class="vq-info"><div class="vq-name">Rahul Kumar &mdash; 1100002</div><div class="vq-detail">M.Pharm | SC | 78.2% | 4 docs uploaded</div></div><div class="vq-actions"><button class="vq-btn vq-btn-approve" onclick="verifyAction('vq2','approved')">&#10003; Approve</button><button class="vq-btn vq-btn-query" onclick="verifyAction('vq2','query')">? Query</button><button class="vq-btn vq-btn-reject" onclick="verifyAction('vq2','rejected')">&#10007; Reject</button></div></div>
+            <div class="vq-item" id="vq3"><div class="vq-avatar">PM</div><div class="vq-info"><div class="vq-name">Priya Mehra &mdash; 1100003</div><div class="vq-detail">B.Tech Biotech | EWS | 88.7% | 6 docs uploaded</div></div><div class="vq-actions"><button class="vq-btn vq-btn-approve" onclick="verifyAction('vq3','approved')">&#10003; Approve</button><button class="vq-btn vq-btn-query" onclick="verifyAction('vq3','query')">? Query</button><button class="vq-btn vq-btn-reject" onclick="verifyAction('vq3','rejected')">&#10007; Reject</button></div></div>
+            <div class="vq-item" id="vq4"><div class="vq-avatar">VT</div><div class="vq-info"><div class="vq-name">Vikash Tiwari &mdash; 1100004</div><div class="vq-detail">D.Pharm | General | 74.5% | 3 docs uploaded</div></div><div class="vq-actions"><button class="vq-btn vq-btn-approve" onclick="verifyAction('vq4','approved')">&#10003; Approve</button><button class="vq-btn vq-btn-query" onclick="verifyAction('vq4','query')">? Query</button><button class="vq-btn vq-btn-reject" onclick="verifyAction('vq4','rejected')">&#10007; Reject</button></div></div>
+          </div>
+        </div>
+
+        <!-- Accounts View -->
+        <div class="dash-view" id="view-accounts">
+          <div class="dash-stats">
+            <div class="d-stat"><div class="ds-label">Today's Collection</div><div class="ds-value" style="color:var(--green);">&#8377;8.2L</div><div class="ds-change ds-up">&#9650; 547 transactions</div></div>
+            <div class="d-stat"><div class="ds-label">Total Collected</div><div class="ds-value" style="color:var(--accent);">&#8377;64.3L</div><div class="ds-change"><span style="color:var(--text-muted);">4,287 forms</span></div></div>
+            <div class="d-stat"><div class="ds-label">Reconciliation</div><div class="ds-value" style="color:var(--green);">99.8%</div><div class="ds-change"><span style="color:var(--text-muted);">Auto-matched</span></div></div>
+            <div class="d-stat"><div class="ds-label">Pending Settlement</div><div class="ds-value" style="color:var(--gold);">&#8377;0.4L</div><div class="ds-change"><span style="color:var(--text-muted);">T+1 clearing</span></div></div>
+          </div>
+          <div class="dash-grid">
+            <div class="dash-table">
+              <div class="dt-header"><span>Daily Transaction Log</span><span style="font-size:9px;color:var(--accent);cursor:pointer;">&#128424; Export Excel</span></div>
+              <div class="dt-row"><span class="dt-name">1100001 &mdash; Ananya Sharma</span><span style="color:var(--green);">&#8377;1,500</span><span>UPI / Razorpay</span><span class="status-badge status-verified">Settled</span></div>
+              <div class="dt-row"><span class="dt-name">1100002 &mdash; Rahul Kumar</span><span style="color:var(--green);">&#8377;1,200</span><span>Card / PayU</span><span class="status-badge status-verified">Settled</span></div>
+              <div class="dt-row"><span class="dt-name">1100003 &mdash; Priya Mehra</span><span style="color:var(--green);">&#8377;1,500</span><span>Net Banking</span><span class="status-badge status-pending">Clearing</span></div>
+              <div class="dt-row"><span class="dt-name">1100004 &mdash; Vikash Tiwari</span><span style="color:var(--green);">&#8377;800</span><span>UPI / Razorpay</span><span class="status-badge status-verified">Settled</span></div>
+            </div>
+            <div class="dash-chart">
+              <div class="chart-title">Gateway Split</div>
+              <div class="bar-chart">
+                <div class="bar-item"><span class="bar-label">Razorpay</span><div class="bar-track"><div class="bar-fill bar-fill-1" style="width:62%;">62%</div></div></div>
+                <div class="bar-item"><span class="bar-label">PayU</span><div class="bar-track"><div class="bar-fill bar-fill-3" style="width:38%;">38%</div></div></div>
+              </div>
+              <div style="margin-top:16px;">
+                <div class="chart-title">Payment Methods</div>
+                <div class="bar-chart" style="margin-top:8px;">
+                  <div class="bar-item"><span class="bar-label">UPI</span><div class="bar-track"><div class="bar-fill bar-fill-1" style="width:58%;">58%</div></div></div>
+                  <div class="bar-item"><span class="bar-label">Cards</span><div class="bar-track"><div class="bar-fill bar-fill-2" style="width:25%;">25%</div></div></div>
+                  <div class="bar-item"><span class="bar-label">NetBank</span><div class="bar-track"><div class="bar-fill bar-fill-4" style="width:17%;">17%</div></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 4: MERIT LIST -->
+<section class="section" id="module4">
+  <div class="section-header animate-in">
+    <div class="section-number">Phase IV &mdash; Merit List Preparation</div>
+    <h2 class="section-title">Configurable Merit List Engine</h2>
+    <p class="section-subtitle">Program-specific ranking formulae, all reservation categories as per Admission Brochure 2026-27, scheduled publication, and multi-round counselling support.</p>
+  </div>
+  <div class="merit-container animate-in">
+    <div class="merit-frame">
+      <div class="merit-header">
+        <span style="font-size:12px;font-weight:600;color:var(--text-primary);">Merit List Configuration &mdash; B.Pharm (DIPSAR)</span>
+        <span class="status-badge status-pending">Draft</span>
+      </div>
+      <div class="merit-body">
+        <!-- Config Step -->
+        <div class="merit-step active" id="meritStep1">
+          <div class="config-panel">
+            <div class="config-card">
+              <h4>&#9881; Ranking Formula Weights</h4>
+              <div class="slider-group">
+                <label>12th PCB Aggregate <span id="wt1">40%</span></label>
+                <input type="range" class="range-input" min="0" max="100" value="40" oninput="document.getElementById('wt1').textContent=this.value+'%'">
+              </div>
+              <div class="slider-group">
+                <label>Entrance Exam Score <span id="wt2">35%</span></label>
+                <input type="range" class="range-input" min="0" max="100" value="35" oninput="document.getElementById('wt2').textContent=this.value+'%'">
+              </div>
+              <div class="slider-group">
+                <label>Bonus Criteria <span id="wt3">15%</span></label>
+                <input type="range" class="range-input" min="0" max="100" value="15" oninput="document.getElementById('wt3').textContent=this.value+'%'">
+              </div>
+              <div class="slider-group">
+                <label>Co-curricular <span id="wt4">10%</span></label>
+                <input type="range" class="range-input" min="0" max="100" value="10" oninput="document.getElementById('wt4').textContent=this.value+'%'">
+              </div>
+            </div>
+            <div class="config-card">
+              <h4>&#127919; Reservation Categories</h4>
+              <div class="cat-chips">
+                <span class="cat-chip active">Delhi-General</span>
+                <span class="cat-chip active">SC</span>
+                <span class="cat-chip active">ST</span>
+                <span class="cat-chip active">OBC</span>
+                <span class="cat-chip active">EWS</span>
+                <span class="cat-chip active">Kashmiri Migrants</span>
+                <span class="cat-chip active">Foreign</span>
+                <span class="cat-chip active">PH</span>
+              </div>
+              <div style="margin-top:12px;">
+                <h4>&#128197; Publication Schedule</h4>
+                <div class="form-group" style="margin-top:8px;margin-bottom:0;">
+                  <div class="form-row">
+                    <input class="form-input" type="date" value="2026-07-15">
+                    <input class="form-input" type="time" value="10:00">
+                  </div>
+                </div>
+                <div style="font-size:10px;color:var(--text-muted);margin-top:6px;">Merit list will auto-publish at the specified date &amp; time</div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <button class="btn btn-primary" onclick="generateMeritList()" style="padding:12px 40px;">&#9881; Generate Merit List Preview &#8594;</button>
+          </div>
+        </div>
+
+        <!-- Generated Merit List -->
+        <div class="merit-step" id="meritStep2">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <div>
+              <div style="font-size:14px;font-weight:700;color:var(--text-primary);">B.Pharm (DIPSAR) &mdash; Merit List Round 1</div>
+              <div style="font-size:11px;color:var(--text-secondary);">Delhi-General Category &bull; 1,842 applicants ranked</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-secondary" onclick="showMeritConfig()">&#8592; Reconfigure</button>
+              <button class="btn btn-secondary">&#128424; Download Excel</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="merit-table">
+              <thead><tr><th>Rank</th><th>Name</th><th>Form ID</th><th>Category</th><th>12th %</th><th>Entrance</th><th>Composite</th></tr></thead>
+              <tbody>
+                <tr><td class="merit-rank">1</td><td class="merit-name">Ananya Sharma</td><td>1100001</td><td><span class="merit-cat cat-obc">OBC</span></td><td>92.4%</td><td>94.2</td><td class="merit-score">93.1</td></tr>
+                <tr><td class="merit-rank">2</td><td class="merit-name">Arjun Patel</td><td>1100089</td><td><span class="merit-cat cat-gen">General</span></td><td>95.1%</td><td>89.5</td><td class="merit-score">92.4</td></tr>
+                <tr><td class="merit-rank">3</td><td class="merit-name">Sneha Gupta</td><td>1100234</td><td><span class="merit-cat cat-gen">General</span></td><td>91.8%</td><td>91.0</td><td class="merit-score">91.6</td></tr>
+                <tr><td class="merit-rank">4</td><td class="merit-name">Mohit Verma</td><td>1100156</td><td><span class="merit-cat cat-ews">EWS</span></td><td>89.2%</td><td>92.8</td><td class="merit-score">90.8</td></tr>
+                <tr><td class="merit-rank">5</td><td class="merit-name">Kavita Das</td><td>1100312</td><td><span class="merit-cat cat-sc">SC</span></td><td>88.5%</td><td>91.4</td><td class="merit-score">89.7</td></tr>
+                <tr><td class="merit-rank">6</td><td class="merit-name">Aditya Singh</td><td>1100078</td><td><span class="merit-cat cat-gen">General</span></td><td>90.0%</td><td>88.3</td><td class="merit-score">89.3</td></tr>
+                <tr><td class="merit-rank">7</td><td class="merit-name">Neha Yadav</td><td>1100445</td><td><span class="merit-cat cat-obc">OBC</span></td><td>87.6%</td><td>89.8</td><td class="merit-score">88.5</td></tr>
+                <tr><td class="merit-rank">8</td><td class="merit-name">Rohit Jha</td><td>1100290</td><td><span class="merit-cat cat-gen">General</span></td><td>86.9%</td><td>88.1</td><td class="merit-score">87.4</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="publish-bar">
+            <div class="pb-icon">&#128197;</div>
+            <div class="pb-text">Scheduled for publication on <strong style="color:var(--text-primary);">15 July 2026 at 10:00 AM</strong>. Simultaneous online display + Excel download.</div>
+            <button class="btn btn-primary" onclick="this.textContent='&#10003; Published!';this.style.background='var(--green)';">Publish Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 5: NOTIFICATIONS -->
+<section class="section" id="module5">
+  <div class="section-header animate-in">
+    <div class="section-number">Communication System</div>
+    <h2 class="section-title">Multi-Channel Notifications</h2>
+    <p class="section-subtitle">Automated SMS, Email, and Dashboard notifications for every admission lifecycle event. Non-receipt alerts within 24 hours.</p>
+  </div>
+  <div class="notif-container animate-in">
+    <div class="notif-trigger">
+      <button class="btn btn-primary" onclick="playNotifications()" id="notifBtn" style="padding:12px 32px;">&#9654; Simulate Notification Timeline</button>
+    </div>
+    <div class="notif-timeline" id="notifTimeline" style="margin-top:20px;"></div>
+  </div>
+</section>
+
+<!-- MODULE 6: AWS INFRASTRUCTURE & DR -->
+<section class="section" id="module6">
+  <div class="section-header animate-in">
+    <div class="section-number">Cloud Infrastructure</div>
+    <h2 class="section-title">AWS Multi-AZ Architecture &amp; Disaster Recovery</h2>
+    <p class="section-subtitle">Production on AWS India (Mumbai Region) with Multi-AZ deployment, automatic failover, and auto-scaling for peak admission loads. RPO &lt; 5 min, RTO &lt; 30 sec.</p>
+  </div>
+  <div class="infra-container animate-in">
+    <div class="arch-diagram">
+      <div style="font-size:11px;font-weight:600;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;">AWS ap-south-1 (Mumbai) &mdash; Production Architecture</div>
+      <div class="arch-grid" id="archGrid">
+        <div class="arch-node active-node" id="node-cf">
+          <div class="an-status"></div>
+          <div class="an-icon">&#127760;</div>
+          <div class="an-title">CloudFront CDN</div>
+          <div class="an-detail">Global edge caching, DDoS protection via AWS Shield, SSL termination. Static assets &lt; 50ms worldwide.</div>
+        </div>
+        <div class="arch-node active-node" id="node-waf">
+          <div class="an-status"></div>
+          <div class="an-icon">&#128737;</div>
+          <div class="an-title">AWS WAF + Shield</div>
+          <div class="an-detail">OWASP Top 10 rules, rate limiting (1000 req/min/IP), bot detection, geo-blocking. Real-time threat dashboard.</div>
+        </div>
+        <div class="arch-node active-node" id="node-alb">
+          <div class="an-status"></div>
+          <div class="an-icon">&#9878;</div>
+          <div class="an-title">Application Load Balancer</div>
+          <div class="an-detail">Cross-AZ traffic distribution, health checks every 10s, sticky sessions for form drafts. Spans AZ-1a &amp; AZ-1b.</div>
+        </div>
+        <div class="arch-node active-node" id="node-ecs1">
+          <div class="an-status"></div>
+          <div class="an-icon">&#128230;</div>
+          <div class="an-title">ECS Fargate &mdash; AZ-1a</div>
+          <div class="an-detail">Next.js app containers (primary). Auto-scaling 2&ndash;20 tasks. CPU &lt; 70% target. Zero-downtime blue/green deploy.</div>
+        </div>
+        <div class="arch-node active-node" id="node-ecs2">
+          <div class="an-status"></div>
+          <div class="an-icon">&#128230;</div>
+          <div class="an-title">ECS Fargate &mdash; AZ-1b</div>
+          <div class="an-detail">Identical standby containers. Active-active mode. ALB routes traffic to both AZs. Instant failover if AZ-1a degrades.</div>
+        </div>
+        <div class="arch-node active-node" id="node-rds">
+          <div class="an-status"></div>
+          <div class="an-icon">&#128451;</div>
+          <div class="an-title">RDS PostgreSQL Multi-AZ</div>
+          <div class="an-detail">Primary in AZ-1a, synchronous standby in AZ-1b. Automatic failover &lt; 30s. Daily snapshots, 35-day retention. PITR enabled.</div>
+        </div>
+        <div class="arch-node active-node" id="node-s3">
+          <div class="an-status"></div>
+          <div class="an-icon">&#128193;</div>
+          <div class="an-title">S3 + Encryption</div>
+          <div class="an-detail">Student documents &amp; images. AES-256 server-side encryption. Cross-region replication to ap-south-2 (Hyderabad). Versioning ON.</div>
+        </div>
+        <div class="arch-node active-node" id="node-redis">
+          <div class="an-status"></div>
+          <div class="an-icon">&#9889;</div>
+          <div class="an-title">ElastiCache Redis</div>
+          <div class="an-detail">Session store + OTP cache. Multi-AZ with auto-failover. TTL-based OTP expiry (10 min). Sub-1ms reads.</div>
+        </div>
+        <div class="arch-node active-node" id="node-cw">
+          <div class="an-status"></div>
+          <div class="an-icon">&#128200;</div>
+          <div class="an-title">CloudWatch + SNS</div>
+          <div class="an-detail">Real-time metrics, custom dashboards, alarms on CPU/memory/latency. SNS alerts to DevOps team within 30s of anomaly.</div>
+        </div>
+      </div>
+
+      <!-- FAILOVER SIMULATION -->
+      <div class="failover-panel">
+        <h4>&#128165; Disaster Recovery Simulation <button class="btn btn-primary" onclick="simulateFailover()" id="failoverBtn" style="padding:6px 16px;font-size:11px;margin-left:auto;">&#9654; Simulate AZ-1a Failure</button></h4>
+        <div class="failover-log" id="failoverLog">
+          <div><span class="log-time">[Ready]</span> <span class="log-ok">All 9 nodes healthy. System operating normally.</span></div>
+        </div>
+      </div>
+
+      <!-- AUTO-SCALING -->
+      <div class="failover-panel" style="margin-top:12px;">
+        <h4>&#128200; Auto-Scaling Under Peak Load <button class="btn btn-primary" onclick="simulateScaling()" id="scalingBtn" style="padding:6px 16px;font-size:11px;margin-left:auto;">&#9654; Simulate Peak Day</button></h4>
+        <div class="scaling-viz" id="scalingViz">
+          <div class="scaling-bar" style="height:20%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">6 AM</span></div>
+          <div class="scaling-bar" style="height:25%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">7 AM</span></div>
+          <div class="scaling-bar" style="height:30%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">8 AM</span></div>
+          <div class="scaling-bar" style="height:35%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">9 AM</span></div>
+          <div class="scaling-bar" style="height:40%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">10 AM</span></div>
+          <div class="scaling-bar" style="height:45%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">11 AM</span></div>
+          <div class="scaling-bar" style="height:40%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">12 PM</span></div>
+          <div class="scaling-bar" style="height:30%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">1 PM</span></div>
+          <div class="scaling-bar" style="height:35%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">2 PM</span></div>
+          <div class="scaling-bar" style="height:40%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">3 PM</span></div>
+          <div class="scaling-bar" style="height:30%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">4 PM</span></div>
+          <div class="scaling-bar" style="height:20%;"><span class="scaling-label" style="position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;">5 PM</span></div>
+        </div>
+        <div class="metric-row" id="scalingMetrics">
+          <div class="metric-card"><div class="mv" style="color:var(--accent);" id="metricTasks">2</div><div class="ml">ECS Tasks</div></div>
+          <div class="metric-card"><div class="mv" style="color:var(--green);" id="metricCpu">18%</div><div class="ml">Avg CPU</div></div>
+          <div class="metric-card"><div class="mv" style="color:var(--blue);" id="metricReqs">120</div><div class="ml">Req/min</div></div>
+          <div class="metric-card"><div class="mv" style="color:var(--gold);" id="metricLatency">0.4s</div><div class="ml">P95 Latency</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 7: TRAINING -->
+<section class="section" id="module7">
+  <div class="section-header animate-in">
+    <div class="section-number">Training &amp; Onboarding</div>
+    <h2 class="section-title">Comprehensive Training Plan</h2>
+    <p class="section-subtitle">Online training for university staff via video conference, step-by-step audio/video tutorials for students, and complete user manuals &mdash; as required in SOW Points 14 &amp; 19.</p>
+  </div>
+  <div class="training-container animate-in">
+    <div class="training-grid">
+      <div class="training-card">
+        <div class="tc-header">
+          <span class="tc-icon">&#127891;</span>
+          <span class="tc-title">University Staff Training</span>
+          <span class="tc-badge" style="background:rgba(8,145,178,0.1);color:var(--accent);">Before Go-Live</span>
+        </div>
+        <div class="tc-body">
+          <div class="tc-item"><span class="tc-num">1</span><div><strong>Registrar &amp; VC Dashboard</strong> &mdash; Overview metrics, application monitoring, revenue tracking, programme-wise status. Export reports.</div></div>
+          <div class="tc-item"><span class="tc-num">2</span><div><strong>Dean &amp; HOD Views</strong> &mdash; Department data, merit list previews, verification queues, candidate profiles for their schools.</div></div>
+          <div class="tc-item"><span class="tc-num">3</span><div><strong>Admission Officer Workflow</strong> &mdash; Document verification (approve/reject/query), application processing, remote verification via secure logins.</div></div>
+          <div class="tc-item"><span class="tc-num">4</span><div><strong>Accounts Branch Operations</strong> &mdash; Payment reconciliation, daily transaction logs, gateway split reports, non-receipt alerts, fee collection summaries.</div></div>
+          <div class="tc-item"><span class="tc-num">5</span><div><strong>IT Admin Panel</strong> &mdash; Form configuration (100-120 fields), user management, audit log review, system health monitoring, merit formula setup.</div></div>
+        </div>
+      </div>
+      <div class="training-card">
+        <div class="tc-header">
+          <span class="tc-icon">&#127979;</span>
+          <span class="tc-title">Student Tutorials</span>
+          <span class="tc-badge" style="background:rgba(16,185,129,0.1);color:var(--green);">Public Access</span>
+        </div>
+        <div class="tc-body">
+          <div class="tc-item"><span class="tc-num">1</span><div><strong>Registration &amp; OTP</strong> &mdash; Step-by-step guide: mobile + email registration, OTP verification, login credentials, password recovery.</div></div>
+          <div class="tc-item"><span class="tc-num">2</span><div><strong>Course Selection</strong> &mdash; Browsing programmes, understanding eligibility criteria, applying to multiple courses from one registration.</div></div>
+          <div class="tc-item"><span class="tc-num">3</span><div><strong>Form Filling &amp; Save as Draft</strong> &mdash; Filling personal/academic/category details, uploading photo &amp; signature, saving drafts, resuming later.</div></div>
+          <div class="tc-item"><span class="tc-num">4</span><div><strong>Fee Payment Guide</strong> &mdash; Choosing payment gateway, UPI/Card/Net Banking walkthrough, payment confirmation, receipt download.</div></div>
+          <div class="tc-item"><span class="tc-num">5</span><div><strong>Post-Submission</strong> &mdash; Tracking application status, merit list results, counselling schedule, document verification, print admission form.</div></div>
+        </div>
+      </div>
+      <div class="training-card">
+        <div class="tc-header">
+          <span class="tc-icon">&#128214;</span>
+          <span class="tc-title">Documentation Deliverables</span>
+          <span class="tc-badge" style="background:rgba(245,158,11,0.1);color:var(--gold);">Included</span>
+        </div>
+        <div class="tc-body">
+          <div class="tc-item"><span class="tc-num">&#128196;</span><div><strong>Admin User Manual</strong> &mdash; Complete guide for all 5 role types with screenshots, workflow diagrams, and troubleshooting FAQ.</div></div>
+          <div class="tc-item"><span class="tc-num">&#127909;</span><div><strong>Audio/Video Tutorials</strong> &mdash; Screen-recorded walkthroughs (SOW Point 14) in Hindi &amp; English for student-facing features.</div></div>
+          <div class="tc-item"><span class="tc-num">&#128209;</span><div><strong>Quick Reference Cards</strong> &mdash; Printable one-pagers for each role covering daily tasks, shortcuts, and escalation contacts.</div></div>
+          <div class="tc-item"><span class="tc-num">&#128187;</span><div><strong>API &amp; Technical Docs</strong> &mdash; Complete API reference, database schema, deployment runbook for IT team handover.</div></div>
+        </div>
+      </div>
+      <div class="training-card">
+        <div class="tc-header">
+          <span class="tc-icon">&#128222;</span>
+          <span class="tc-title">Support During Admission Season</span>
+          <span class="tc-badge" style="background:rgba(239,68,68,0.1);color:var(--red);">24x7</span>
+        </div>
+        <div class="tc-body">
+          <div class="tc-item"><span class="tc-num">&#128337;</span><div><strong>24x7 Technical Support</strong> &mdash; Dedicated support team available round-the-clock throughout the entire admission season (Weeks 7&ndash;26).</div></div>
+          <div class="tc-item"><span class="tc-num">&#128222;</span><div><strong>Multi-Channel Helpdesk</strong> &mdash; Phone, email, and in-app ticket system. Priority routing for critical issues (payment failures, system outages).</div></div>
+          <div class="tc-item"><span class="tc-num">&#9201;</span><div><strong>Response SLAs</strong> &mdash; Critical: 15 min | High: 1 hr | Medium: 4 hr | Low: 24 hr. Escalation matrix to CTO within 30 min for P1.</div></div>
+          <div class="tc-item"><span class="tc-num">&#128736;</span><div><strong>Live Monitoring</strong> &mdash; CloudWatch dashboards + automated anomaly alerts. Proactive intervention before users are affected.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tutorial Player Simulation -->
+    <div class="tutorial-player">
+      <div class="tp-screen" onclick="playTutorial()">
+        <div class="play-btn" id="tutPlayBtn">&#9654;</div>
+        <div class="tp-overlay">
+          <div class="tp-title">Student Tutorial: Complete Application Walkthrough</div>
+          <div class="tp-desc">Registration &#8594; OTP &#8594; Course Selection &#8594; Form Fill &#8594; Payment &#8594; Confirmation (Hindi + English)</div>
+        </div>
+      </div>
+      <div class="tp-controls">
+        <span style="cursor:pointer;font-size:14px;" onclick="playTutorial()" id="tutCtrlBtn">&#9654;</span>
+        <div class="tp-progress"><div class="tp-progress-fill" id="tutProgress"></div></div>
+        <span class="tp-time" id="tutTime">0:00 / 12:30</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 8: SECURITY & AUDIT -->
+<section class="section" id="module8">
+  <div class="section-header animate-in">
+    <div class="section-number">Security &amp; Compliance</div>
+    <h2 class="section-title">Data Security &amp; Immutable Audit Trail</h2>
+    <p class="section-subtitle">Full SSL/TLS encryption, AES-256 at rest, OWASP Top 10 hardened, IT Act NCT of Delhi &amp; GFR 2017 compliant. Every action logged with tamper-proof audit trail.</p>
+  </div>
+  <div class="security-container animate-in">
+    <div class="sec-grid">
+      <div class="sec-card">
+        <div class="sc-icon">&#128274;</div>
+        <div class="sc-title">SSL/TLS Encryption</div>
+        <div class="sc-desc">All data in transit encrypted with TLS 1.3. HTTPS enforced everywhere. Certificate auto-renewal via AWS ACM. HSTS headers enabled.</div>
+      </div>
+      <div class="sec-card">
+        <div class="sc-icon">&#128272;</div>
+        <div class="sc-title">AES-256 at Rest</div>
+        <div class="sc-desc">Database, S3 documents, backups &mdash; all encrypted with AES-256. AWS KMS managed keys. Encryption cannot be disabled.</div>
+      </div>
+      <div class="sec-card">
+        <div class="sc-icon">&#128737;</div>
+        <div class="sc-title">OWASP Top 10</div>
+        <div class="sc-desc">Protection against SQL injection, XSS, CSRF, broken auth, and all OWASP vulnerabilities. WAF rules auto-updated.</div>
+      </div>
+      <div class="sec-card">
+        <div class="sc-icon">&#128100;</div>
+        <div class="sc-title">Role-Based Access</div>
+        <div class="sc-desc">5 distinct roles (Registrar, Dean, Admission Officer, Accounts, IT Admin). Principle of least privilege. No shared credentials.</div>
+      </div>
+      <div class="sec-card">
+        <div class="sc-icon">&#128218;</div>
+        <div class="sc-title">IT Act &amp; GFR 2017</div>
+        <div class="sc-desc">Compliant with Information Technology Act NCT of Delhi and General Financial Rules 2017. Data sovereignty &mdash; all data in India.</div>
+      </div>
+      <div class="sec-card">
+        <div class="sc-icon">&#128229;</div>
+        <div class="sc-title">Encrypted Backups</div>
+        <div class="sc-desc">Automated daily backups with 35-day retention. Point-in-time recovery. Cross-AZ replication. Monthly DR test drills.</div>
+      </div>
+    </div>
+
+    <!-- Encryption Flow -->
+    <div style="background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;">
+      <div style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:14px;">&#128274; Data Encryption Flow &mdash; Student Document Upload</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--text-secondary);">
+        <span style="padding:8px 14px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border);color:var(--text-primary);font-weight:600;">&#128196; Student uploads Aadhaar.pdf</span>
+        <span style="color:var(--accent);">&#8594;</span>
+        <span style="padding:8px 14px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border);">TLS 1.3 tunnel to ALB</span>
+        <span style="color:var(--accent);">&#8594;</span>
+        <span style="padding:8px 14px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border);">Virus scan + type validation</span>
+        <span style="color:var(--accent);">&#8594;</span>
+        <span style="padding:8px 14px;background:var(--bg-card);border-radius:8px;border:1px solid var(--border);">AES-256 encryption via KMS</span>
+        <span style="color:var(--accent);">&#8594;</span>
+        <span style="padding:8px 14px;background:rgba(16,185,129,0.1);border-radius:8px;border:1px solid rgba(16,185,129,0.2);color:var(--green);font-weight:600;">&#128274; Stored in S3 (encrypted)</span>
+      </div>
+    </div>
+
+    <!-- Live Audit Trail -->
+    <div class="audit-trail">
+      <div class="audit-header">
+        <span>&#128209; Immutable Audit Trail &mdash; Real-Time System Log</span>
+        <button class="btn btn-primary" onclick="populateAuditTrail()" id="auditBtn" style="padding:5px 14px;font-size:10px;">&#9654; Load Live Audit</button>
+      </div>
+      <div class="audit-body" id="auditBody">
+        <div class="audit-row" style="color:var(--text-muted);font-size:10px;font-weight:600;background:rgba(0,0,0,0.2);">
+          <span>TIMESTAMP</span><span>ACTION</span><span>USER</span><span>IP ADDRESS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE 9: DATA HANDOVER & SLA -->
+<section class="section" id="module9">
+  <div class="section-header animate-in">
+    <div class="section-number">Phase V &mdash; Data Management</div>
+    <h2 class="section-title">Data Handover &amp; Support SLA</h2>
+    <p class="section-subtitle">Complete data handover in hard copy &amp; soft copy (Excel, PDF, MS Access). All images in JPG/PDF. Encrypted media with signed acknowledgement. No data lock-in.</p>
+  </div>
+  <div class="handover-container animate-in">
+    <!-- SLA Cards -->
+    <div class="sla-grid">
+      <div class="sla-card">
+        <div class="sla-val" style="color:var(--green);">99.9%</div>
+        <div class="sla-label">Uptime SLA</div>
+      </div>
+      <div class="sla-card">
+        <div class="sla-val" style="color:var(--accent);">24&times;7</div>
+        <div class="sla-label">Support Coverage</div>
+      </div>
+      <div class="sla-card">
+        <div class="sla-val" style="color:var(--gold);">&lt;1.5s</div>
+        <div class="sla-label">Response Time</div>
+      </div>
+      <div class="sla-card">
+        <div class="sla-val" style="color:var(--blue);">15 min</div>
+        <div class="sla-label">P1 Response</div>
+      </div>
+    </div>
+
+    <!-- Data Handover Timeline -->
+    <div style="font-size:13px;font-weight:700;color:var(--text-primary);margin-bottom:14px;">&#128230; End-of-Season Data Handover Process</div>
+    <div class="handover-timeline">
+      <div class="ho-item">
+        <div class="ho-dot"></div>
+        <div class="ho-card">
+          <h4>Week 24: Data Freeze &amp; Final Reconciliation</h4>
+          <p>All admission data frozen. Final payment reconciliation with Accounts Branch. Outstanding payment alerts resolved. Complete application count verified against payment records.</p>
+          <div class="ho-files">
+            <span class="ho-file">&#128202; Final Reconciliation Report</span>
+            <span class="ho-file">&#128176; Gateway Settlement Summary</span>
+          </div>
+        </div>
+      </div>
+      <div class="ho-item">
+        <div class="ho-dot" style="background:var(--blue);border-color:var(--blue);"></div>
+        <div class="ho-card">
+          <h4>Week 25: Data Export &amp; Preparation</h4>
+          <p>Export all student data in multiple formats as specified in SOW. Every data item entered by applicants delivered. Photographs and signatures in JPG/PDF. Merit lists in Excel.</p>
+          <div class="ho-files">
+            <span class="ho-file">&#128209; Excel Workbooks (.xlsx)</span>
+            <span class="ho-file">&#128196; PDF Reports</span>
+            <span class="ho-file">&#128451; MS Access Database (.mdb)</span>
+            <span class="ho-file">&#128247; JPG/PDF Images</span>
+            <span class="ho-file">&#128202; Merit Lists</span>
+            <span class="ho-file">&#128176; Payment Records</span>
+          </div>
+        </div>
+      </div>
+      <div class="ho-item">
+        <div class="ho-dot" style="background:var(--gold);border-color:var(--gold);"></div>
+        <div class="ho-card">
+          <h4>Week 25: Encryption &amp; Secure Transfer</h4>
+          <p>All data encrypted using AES-256 before transfer. Hard copy printed and bound. Soft copy on encrypted USB drives + secure cloud transfer. Chain of custody documented.</p>
+          <div class="ho-files">
+            <span class="ho-file">&#128274; AES-256 Encrypted Archive</span>
+            <span class="ho-file">&#128214; Hard Copy (Bound)</span>
+            <span class="ho-file">&#128190; Encrypted USB Drives</span>
+          </div>
+        </div>
+      </div>
+      <div class="ho-item">
+        <div class="ho-dot" style="background:var(--green);border-color:var(--green);"></div>
+        <div class="ho-card">
+          <h4>Week 26: Signed Acknowledgement &amp; Closure</h4>
+          <p>Joint verification session with DPSRU IT team. Data integrity check using checksums. Signed acknowledgement from authorised university representative. Complete project closure.</p>
+          <div class="ho-files">
+            <span class="ho-file">&#9989; Signed Acknowledgement</span>
+            <span class="ho-file">&#128209; Data Integrity Report</span>
+            <span class="ho-file">&#128274; Checksum Verification Log</span>
+            <span class="ho-file">&#128196; Project Closure Report</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confidentiality Notice -->
+    <div style="background:rgba(239,68,68,0.05);border:1px solid rgba(239,68,68,0.15);border-radius:12px;padding:20px;margin-top:20px;">
+      <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:8px;">&#128274; Data Confidentiality Commitment</div>
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.7;">
+        All data collected through the portal remains the <strong style="color:var(--text-primary);">exclusive property of DPSRU</strong>. Sakuraj Technologies will not disclose, share, or use any student data for any purpose other than operating this portal, without written approval from the university. Post-handover, all data copies on our systems will be <strong style="color:var(--text-primary);">permanently destroyed</strong> with documented evidence of deletion provided to DPSRU.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-logo">DPSRU Admission Portal</div>
+  <div class="footer-sub">
+    Proposed by Sakuraj Technologies Private Limited &bull; DPIIT Startup DIPP237220<br>
+    CIN: U63110RJ2025PTC109473 &bull; GEM/2026/B/7430784
+  </div>
+  <div class="footer-badge">&#10003; Cloud-based &bull; SSL Secured &bull; Scalable &bull; Role-based Access &bull; Audit Logs</div>
+</div>
+
+<script>
+// ===== SCROLL ANIMATIONS =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.1});
+document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+
+// ===== STAT COUNTER =====
+function animateCounters() {
+  document.querySelectorAll('.stat-number[data-target]').forEach(el => {
+    const target = +el.dataset.target;
+    let current = 0;
+    const increment = target / 40;
+    const timer = setInterval(() => {
+      current += increment;
+      if(current >= target){ el.textContent = target; clearInterval(timer); }
+      else el.textContent = Math.ceil(current);
+    }, 30);
+  });
+}
+setTimeout(animateCounters, 500);
+
+// ===== MODULE 1: APPLICATION FLOW =====
+let currentAppStep = 1;
+function appNextStep(step) {
+  document.querySelectorAll('.app-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('appStep'+step).classList.add('active');
+  // Update progress
+  for(let i=1;i<=5;i++){
+    const p = document.getElementById('prog'+i);
+    p.classList.remove('done','active');
+    if(i < step) p.classList.add('done');
+    else if(i === step) p.classList.add('active');
+  }
+  // Update checklist
+  const items = document.querySelectorAll('#appChecklist li');
+  items.forEach((li,idx) => {
+    li.classList.remove('done','current');
+    const icon = li.querySelector('.ck-icon');
+    icon.classList.remove('ck-done');
+    if(idx < step-1){ li.classList.add('done'); icon.classList.add('ck-done'); icon.textContent='✓'; }
+    else if(idx === step-1){ li.classList.add('current'); }
+  });
+  currentAppStep = step;
+}
+function toggleCourse(el) { el.classList.toggle('selected'); }
+function saveDraft() {
+  const badge = document.getElementById('draftBadge');
+  badge.style.display = 'inline-flex';
+  setTimeout(() => { badge.style.display = 'none'; }, 3000);
+}
+function submitApplication() {
+  appNextStep(6);
+  for(let i=1;i<=5;i++) document.getElementById('prog'+i).classList.add('done');
+}
+function filterCourses(level) {
+  const list = document.getElementById('courseList');
+  const courses = {
+    ug: [
+      {name:'B.Pharm (Bachelor of Pharmacy)', dept:'DIPSAR — 4 Year Programme', eligible:true},
+      {name:'B.Pharm (Lateral Entry)', dept:'DIPSAR — 3 Year Programme', eligible:true},
+      {name:'B.Tech Biotechnology', dept:'School of Chemical Technology — 4 Year', eligible:false}
+    ],
+    pg: [
+      {name:'M.Pharm (Pharmacology)', dept:'DIPSAR — 2 Year Programme', eligible:true},
+      {name:'MBA Pharmaceutical Management', dept:'School of Management — 2 Year', eligible:true},
+      {name:'M.Pharm (Pharmaceutical Chemistry)', dept:'DIPSAR — 2 Year', eligible:true}
+    ],
+    diploma: [
+      {name:'D.Pharm (Diploma in Pharmacy)', dept:'DIPSAR — 2 Year Programme', eligible:true},
+      {name:'Certificate in Clinical Research', dept:'Academy of Clinical Research — 1 Year', eligible:true}
+    ]
+  };
+  list.innerHTML = courses[level].map(c => `
+    <div class="course-card" onclick="toggleCourse(this)">
+      <div class="cc-name">${c.name}</div>
+      <div class="cc-dept">${c.dept}</div>
+      <span class="cc-badge ${c.eligible?'badge-eligible':'badge-ineligible'}">${c.eligible?'✓ ELIGIBLE':'✗ INELIGIBLE'}</span>
+    </div>
+  `).join('');
+}
+
+// ===== MODULE 2: PAYMENT =====
+function selectGateway(el) {
+  document.querySelectorAll('.gw-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function selectMethod(el) {
+  document.querySelectorAll('.pm-btn').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function processPayment() {
+  document.querySelectorAll('.pay-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('payStep2').classList.add('active');
+  setTimeout(() => {
+    document.querySelectorAll('.pay-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('payStep3').classList.add('active');
+  }, 2500);
+}
+
+// ===== MODULE 3: ADMIN DASHBOARD =====
+function switchRole(role, btn) {
+  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.dash-view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-'+role).classList.add('active');
+}
+function verifyAction(id, action) {
+  const item = document.getElementById(id);
+  const colors = {approved:'var(--green)',rejected:'var(--red)',query:'var(--purple)'};
+  const labels = {approved:'✓ Verified',rejected:'✗ Rejected',query:'? Query Sent'};
+  item.style.borderColor = colors[action];
+  item.querySelector('.vq-actions').innerHTML = `<span style="font-size:12px;font-weight:600;color:${colors[action]};">${labels[action]}</span>`;
+}
+
+// ===== MODULE 4: MERIT LIST =====
+function generateMeritList() {
+  document.querySelectorAll('.merit-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('meritStep2').classList.add('active');
+}
+function showMeritConfig() {
+  document.querySelectorAll('.merit-step').forEach(s => s.classList.remove('active'));
+  document.getElementById('meritStep1').classList.add('active');
+}
+
+// ===== MODULE 5: NOTIFICATIONS =====
+const notifications = [
+  {type:'SMS', color:'var(--accent)', dot:'notif-dot-sms', title:'OTP Verification', msg:'Your DPSRU OTP is <span class="highlight">472915</span>. Valid for 10 minutes. Do not share. — DPSRU Admissions', time:'09:30 AM'},
+  {type:'EMAIL', color:'var(--blue)', dot:'notif-dot-email', title:'Registration Confirmed', msg:'Welcome <span class="highlight">Ananya Sharma</span>! Your Login ID is <span class="highlight">DPSRU2026-ANS-001547</span>. You can now apply for courses at admissions.dpsru.edu.in', time:'09:31 AM'},
+  {type:'SMS', color:'var(--accent)', dot:'notif-dot-sms', title:'Application Submitted', msg:'Your B.Pharm application (Form ID: <span class="highlight">1100001</span>) submitted successfully. Please complete fee payment to confirm. — DPSRU', time:'09:38 AM'},
+  {type:'EMAIL', color:'var(--blue)', dot:'notif-dot-email', title:'Payment Receipt', msg:'Payment of <span class="highlight">₹1,500</span> received for Form ID 1100001. Transaction: RZP-TXN-2026051500847. Receipt attached. Application is now <span class="highlight">COMPLETE</span>.', time:'09:42 AM'},
+  {type:'DASHBOARD', color:'var(--gold)', dot:'notif-dot-dash', title:'Admin Alert — New Application', msg:'New verified application received: <span class="highlight">Ananya Sharma — B.Pharm (OBC)</span>. Added to verification queue for Admission Officer review.', time:'09:43 AM'},
+  {type:'SMS', color:'var(--accent)', dot:'notif-dot-sms', title:'Document Verification Complete', msg:'Your documents for Form ID <span class="highlight">1100001</span> have been verified and approved. Please check portal for status. — DPSRU', time:'11:15 AM'},
+  {type:'EMAIL', color:'var(--blue)', dot:'notif-dot-email', title:'Merit List Published', msg:'The B.Pharm (DIPSAR) Merit List Round 1 has been published. Your rank: <span class="highlight">#1</span> (OBC Category). Check admissions.dpsru.edu.in for details.', time:'10:00 AM (15 July)'},
+  {type:'SMS', color:'var(--accent)', dot:'notif-dot-sms', title:'Counselling Schedule', msg:'You have been shortlisted for B.Pharm counselling on <span class="highlight">20 July 2026</span>. Report with original documents. — DPSRU', time:'10:05 AM (15 July)'},
+];
+let notifPlayed = false;
+function playNotifications() {
+  if(notifPlayed) return;
+  notifPlayed = true;
+  document.getElementById('notifBtn').textContent = '▶ Playing...';
+  document.getElementById('notifBtn').disabled = true;
+  const timeline = document.getElementById('notifTimeline');
+  notifications.forEach((n, i) => {
+    setTimeout(() => {
+      const item = document.createElement('div');
+      item.className = 'notif-item';
+      item.innerHTML = `
+        <div class="notif-dot ${n.dot}"></div>
+        <div class="notif-card">
+          <div class="notif-card-header">
+            <span class="notif-type" style="color:${n.color};">${n.type} — ${n.title}</span>
+            <span class="notif-time">${n.time}</span>
+          </div>
+          <p>${n.msg}</p>
+        </div>
+      `;
+      timeline.appendChild(item);
+      item.scrollIntoView({behavior:'smooth', block:'nearest'});
+      if(i === notifications.length - 1) {
+        document.getElementById('notifBtn').textContent = '✓ Timeline Complete';
+      }
+    }, i * 800);
+  });
+}
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  nav.style.borderBottomColor = window.scrollY > 50 ? 'var(--border-light)' : 'var(--border)';
+});
+
+// ===== CATEGORY CHIP TOGGLE =====
+document.querySelectorAll('.cat-chip').forEach(chip => {
+  chip.addEventListener('click', () => chip.classList.toggle('active'));
+});
+
+// ===== MODULE 6: INFRASTRUCTURE =====
+let failoverRunning = false;
+function simulateFailover() {
+  if(failoverRunning) return;
+  failoverRunning = true;
+  const btn = document.getElementById('failoverBtn');
+  btn.textContent = '⏳ Simulating...';
+  btn.disabled = true;
+  const log = document.getElementById('failoverLog');
+  log.innerHTML = '';
+  const nodes = {
+    'node-ecs1': 'ECS Fargate AZ-1a',
+    'node-rds': 'RDS Primary AZ-1a',
+    'node-redis': 'ElastiCache AZ-1a'
+  };
+  const events = [
+    {t:0, msg:'<span class="log-time">[T+0s]</span> <span class="log-err">⚠ ALERT: AWS AZ ap-south-1a connectivity degraded</span>'},
+    {t:800, msg:'<span class="log-time">[T+2s]</span> <span class="log-err">✗ Health check FAILED for ECS Fargate AZ-1a (3 consecutive failures)</span>', fail:'node-ecs1'},
+    {t:1600, msg:'<span class="log-time">[T+5s]</span> <span class="log-warn">⚡ ALB draining connections from AZ-1a targets...</span>'},
+    {t:2400, msg:'<span class="log-time">[T+8s]</span> <span class="log-err">✗ RDS Primary AZ-1a unreachable. Initiating automatic failover...</span>', fail:'node-rds'},
+    {t:3200, msg:'<span class="log-time">[T+12s]</span> <span class="log-info">↻ RDS promoting standby in AZ-1b to primary...</span>'},
+    {t:4000, msg:'<span class="log-time">[T+18s]</span> <span class="log-ok">✓ RDS failover COMPLETE. New primary: AZ-1b. DNS updated.</span>', recover:'node-rds'},
+    {t:4800, msg:'<span class="log-time">[T+20s]</span> <span class="log-info">↻ ALB routing 100% traffic to ECS Fargate AZ-1b...</span>'},
+    {t:5600, msg:'<span class="log-time">[T+22s]</span> <span class="log-ok">✓ ECS AZ-1b handling full load. All health checks passing.</span>', recover:'node-ecs1'},
+    {t:6400, msg:'<span class="log-time">[T+25s]</span> <span class="log-ok">✓ ElastiCache Redis failover complete. Sessions preserved.</span>', recover:'node-redis'},
+    {t:7200, msg:'<span class="log-time">[T+28s]</span> <span class="log-ok">✓ ALL SERVICES RESTORED. Zero data loss. Total failover time: 28 seconds.</span>'},
+    {t:8000, msg:'<span class="log-time">[T+30s]</span> <span class="log-info">📧 SNS notification sent to DevOps team. Incident ticket #INC-2026-0847 created.</span>'},
+  ];
+  events.forEach(ev => {
+    setTimeout(() => {
+      const line = document.createElement('div');
+      line.innerHTML = ev.msg;
+      line.style.animation = 'fadeIn 0.3s ease';
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+      if(ev.fail) {
+        const node = document.getElementById(ev.fail);
+        node.classList.remove('active-node');
+        node.classList.add('failed-node');
+        node.querySelector('.an-status').classList.add('status-red');
+      }
+      if(ev.recover) {
+        const node = document.getElementById(ev.recover);
+        node.classList.remove('failed-node');
+        node.classList.add('active-node');
+        node.querySelector('.an-status').classList.remove('status-red');
+      }
+    }, ev.t);
+  });
+  setTimeout(() => {
+    btn.textContent = '✓ Failover Complete (28s)';
+    failoverRunning = false;
+  }, 8500);
+}
+
+let scalingRunning = false;
+function simulateScaling() {
+  if(scalingRunning) return;
+  scalingRunning = true;
+  const btn = document.getElementById('scalingBtn');
+  btn.textContent = '⏳ Simulating...';
+  btn.disabled = true;
+  const bars = document.querySelectorAll('#scalingViz .scaling-bar');
+  const peakProfile = [15,25,45,70,92,98,85,60,65,72,45,20];
+  const taskProfile = [2,2,4,8,14,18,12,6,7,8,4,2];
+  const cpuProfile = [18,28,42,65,88,95,78,55,58,66,40,18];
+  const reqProfile = [120,350,900,2400,5200,6800,4100,1800,2100,3200,1200,300];
+  const latProfile = [0.4,0.5,0.8,1.1,1.4,0.6,0.5,0.4,0.5,0.6,0.4,0.3];
+
+  // Phase 1: Load increases, bars turn red at peak
+  peakProfile.forEach((h, i) => {
+    setTimeout(() => {
+      bars[i].style.height = h + '%';
+      bars[i].classList.remove('overload','scaled');
+      if(h > 85) bars[i].classList.add('overload');
+      document.getElementById('metricTasks').textContent = taskProfile[i];
+      document.getElementById('metricCpu').textContent = cpuProfile[i] + '%';
+      document.getElementById('metricReqs').textContent = reqProfile[i].toLocaleString();
+      document.getElementById('metricLatency').textContent = latProfile[i] + 's';
+      document.getElementById('metricCpu').style.color = cpuProfile[i] > 80 ? 'var(--red)' : 'var(--green)';
+      document.getElementById('metricLatency').style.color = latProfile[i] > 1.2 ? 'var(--red)' : 'var(--gold)';
+    }, i * 500);
+  });
+
+  // Phase 2: Auto-scaling kicks in, bars turn green
+  setTimeout(() => {
+    const scaledProfile = [15,25,45,55,60,58,55,50,52,55,45,20];
+    scaledProfile.forEach((h, i) => {
+      setTimeout(() => {
+        bars[i].style.height = h + '%';
+        bars[i].classList.remove('overload');
+        bars[i].classList.add('scaled');
+        document.getElementById('metricTasks').textContent = 18;
+        document.getElementById('metricCpu').textContent = '52%';
+        document.getElementById('metricCpu').style.color = 'var(--green)';
+        document.getElementById('metricReqs').textContent = '6,800';
+        document.getElementById('metricLatency').textContent = '0.6s';
+        document.getElementById('metricLatency').style.color = 'var(--gold)';
+      }, i * 200);
+    });
+  }, 7000);
+
+  setTimeout(() => {
+    btn.textContent = '✓ Auto-Scaled (18 tasks, 0.6s P95)';
+    scalingRunning = false;
+  }, 10000);
+}
+
+// ===== MODULE 7: TUTORIAL PLAYER =====
+let tutPlaying = false;
+let tutInterval = null;
+function playTutorial() {
+  if(tutPlaying) {
+    clearInterval(tutInterval);
+    tutPlaying = false;
+    document.getElementById('tutPlayBtn').innerHTML = '&#9654;';
+    document.getElementById('tutCtrlBtn').innerHTML = '&#9654;';
+    return;
+  }
+  tutPlaying = true;
+  document.getElementById('tutPlayBtn').innerHTML = '&#10074;&#10074;';
+  document.getElementById('tutCtrlBtn').innerHTML = '&#10074;&#10074;';
+  let elapsed = 0;
+  const total = 750; // 12:30 in seconds
+  const chapters = [
+    {at:0, title:'Ch 1: Registration & OTP'},
+    {at:150, title:'Ch 2: Course Selection'},
+    {at:300, title:'Ch 3: Form Filling'},
+    {at:450, title:'Ch 4: Document Upload'},
+    {at:600, title:'Ch 5: Fee Payment'},
+    {at:700, title:'Ch 6: Confirmation'},
+  ];
+  tutInterval = setInterval(() => {
+    elapsed += 5;
+    if(elapsed >= total) {
+      clearInterval(tutInterval);
+      tutPlaying = false;
+      document.getElementById('tutPlayBtn').innerHTML = '&#9654;';
+      document.getElementById('tutCtrlBtn').innerHTML = '&#9654;';
+      elapsed = total;
+    }
+    const pct = (elapsed / total * 100).toFixed(1);
+    document.getElementById('tutProgress').style.width = pct + '%';
+    const m = Math.floor(elapsed/60);
+    const s = String(elapsed%60).padStart(2,'0');
+    document.getElementById('tutTime').textContent = m+':'+s+' / 12:30';
+    // Update chapter title
+    let currentCh = chapters[0].title;
+    for(const ch of chapters) { if(elapsed >= ch.at) currentCh = ch.title; }
+    const overlay = document.querySelector('.tp-title');
+    if(overlay) overlay.textContent = currentCh;
+  }, 50);
+}
+
+// ===== MODULE 8: AUDIT TRAIL =====
+function populateAuditTrail() {
+  const body = document.getElementById('auditBody');
+  const btn = document.getElementById('auditBtn');
+  btn.textContent = '⏳ Loading...';
+  btn.disabled = true;
+  const entries = [
+    {time:'2026-05-15 09:30:12', action:'Student REGISTRATION — Ananya Sharma (DPSRU2026-ANS-001547)', user:'System', ip:'103.21.58.***'},
+    {time:'2026-05-15 09:30:14', action:'OTP SENT — Mobile +91-98XXX-XXXX via MSG91 gateway', user:'System', ip:'—'},
+    {time:'2026-05-15 09:30:42', action:'OTP VERIFIED — Session created, JWT token issued (exp: 24h)', user:'Ananya S.', ip:'103.21.58.***'},
+    {time:'2026-05-15 09:31:15', action:'COURSE SELECTED — B.Pharm (DIPSAR) — eligibility: PASS', user:'Ananya S.', ip:'103.21.58.***'},
+    {time:'2026-05-15 09:35:08', action:'FORM DRAFT SAVED — 72/120 fields completed (auto-save)', user:'Ananya S.', ip:'103.21.58.***'},
+    {time:'2026-05-15 09:37:44', action:'DOCUMENT UPLOADED — photo.jpg (145KB), verified dimensions 200x250px', user:'Ananya S.', ip:'103.21.58.***'},
+    {time:'2026-05-15 09:38:01', action:'APPLICATION SUBMITTED — Form ID 1100001 generated (sequential)', user:'Ananya S.', ip:'103.21.58.***'},
+    {time:'2026-05-15 09:38:03', action:'PAYMENT INITIATED — ₹1,500 via Razorpay (Order: order_PQR123)', user:'System', ip:'—'},
+    {time:'2026-05-15 09:39:15', action:'PAYMENT SUCCESS — TXN: RZP-TXN-2026051500847, UPI, settled to DPSRU A/C', user:'Razorpay WH', ip:'52.66.xxx.xxx'},
+    {time:'2026-05-15 09:39:16', action:'SMS + EMAIL SENT — Payment receipt to student', user:'System', ip:'—'},
+    {time:'2026-05-15 09:43:00', action:'ADMIN ALERT — New application added to verification queue', user:'System', ip:'—'},
+    {time:'2026-05-15 11:15:22', action:'DOCUMENT VERIFIED — Approved by Admission Officer (Remote Login)', user:'Dr. R. Gupta', ip:'14.139.60.***'},
+    {time:'2026-05-15 11:15:23', action:'STATUS UPDATED — Application marked VERIFIED, SMS sent to student', user:'Dr. R. Gupta', ip:'14.139.60.***'},
+    {time:'2026-07-15 10:00:00', action:'MERIT LIST PUBLISHED — B.Pharm Round 1 (configurable schedule)', user:'IT Admin', ip:'10.0.1.***'},
+    {time:'2026-07-15 10:00:02', action:'BULK SMS + EMAIL — Merit list notification sent to 847 candidates', user:'System', ip:'—'},
+  ];
+  // Keep header row
+  const header = body.querySelector('.audit-row');
+  entries.forEach((e, i) => {
+    setTimeout(() => {
+      const row = document.createElement('div');
+      row.className = 'audit-row';
+      row.style.animation = 'fadeIn 0.3s ease';
+      row.innerHTML = `<span class="ar-time">${e.time}</span><span class="ar-action">${e.action}</span><span class="ar-user">${e.user}</span><span class="ar-ip">${e.ip}</span>`;
+      body.appendChild(row);
+      body.scrollTop = body.scrollHeight;
+      if(i === entries.length - 1) {
+        btn.textContent = '✓ 15 entries loaded';
+      }
+    }, i * 300);
+  });
+}
+
+// ===== MODULE 6: PULSE DOT ANIMATION =====
+// Add pulse animation for failed nodes
+const pulseStyle = document.createElement('style');
+pulseStyle.textContent = '@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}';
+document.head.appendChild(pulseStyle);
+</script>
+</body>
+</html>
